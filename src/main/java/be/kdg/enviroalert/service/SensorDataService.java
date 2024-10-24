@@ -13,8 +13,8 @@ public class SensorDataService {
     @Autowired
     private SensorDataRepository sensorDataRepository;
 
-    public void save(SensorData sensorData) {
-        sensorDataRepository.save(sensorData);
+    public void saveAll(List<SensorData> sensorDataList) {
+        sensorDataRepository.saveAll(sensorDataList);
     }
 
     public List<SensorData> getAllSensorData() {

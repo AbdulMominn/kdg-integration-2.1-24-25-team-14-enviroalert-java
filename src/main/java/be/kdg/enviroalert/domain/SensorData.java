@@ -1,6 +1,7 @@
 package be.kdg.enviroalert.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.time.LocalDateTime;
 
@@ -15,6 +16,8 @@ public class SensorData {
     private float coLevel;
     private float smokeLevel;
     private float lpgLevel;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
 
     public SensorData() {
