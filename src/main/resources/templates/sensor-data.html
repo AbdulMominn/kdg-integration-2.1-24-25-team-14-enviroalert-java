@@ -14,7 +14,6 @@
         <tr>
             <th>Timestamp</th>
             <th>IP Address</th>
-            <th>MAC Address</th>
             <th>CO Level</th>
             <th>Smoke Level (ppm)</th>
             <th>LPG Level</th>
@@ -24,7 +23,6 @@
         <tr th:each="sensorData : ${sensorDataList}">
             <td th:text="${sensorData.timestamp}"></td>
             <td th:text="${sensorData.ipAddress}"></td>
-            <td th:text="${sensorData.macAddress}"></td>
             <td th:text="${sensorData.coLevel}"></td>
             <td th:text="${sensorData.smokeLevel}"></td>
             <td th:text="${sensorData.lpgLevel}"></td>
