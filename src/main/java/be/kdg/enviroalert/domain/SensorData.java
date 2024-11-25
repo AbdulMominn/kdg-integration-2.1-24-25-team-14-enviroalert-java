@@ -1,12 +1,13 @@
 package be.kdg.enviroalert.domain;
 
-import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 public class SensorData {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -20,8 +21,11 @@ public class SensorData {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
 
-    public SensorData() {
-    }
+    @OneToOne(mappedBy = "sensorData")
+    private WifiData wifiData;
+
+    public SensorData() {}
+
 
     public Long getId() {
         return id;
@@ -79,16 +83,24 @@ public class SensorData {
         this.timestamp = timestamp;
     }
 
+    public WifiData getWifiData() {
+        return wifiData;
+    }
+
+    public void setWifiData(WifiData wifiData) {
+        this.wifiData = wifiData;
+    }
+
     @Override
     public String toString() {
         return "SensorData{" +
-                "id=" + id +
-                ", ipAddress='" + ipAddress + '\'' +
+                "ipAddress='" + ipAddress + '\'' +
                 ", macAddress='" + macAddress + '\'' +
                 ", coLevel=" + coLevel +
                 ", smokeLevel=" + smokeLevel +
                 ", lpgLevel=" + lpgLevel +
                 ", timestamp=" + timestamp +
+                ", wifiData=" + wifiData +
                 '}';
     }
 }
