@@ -14,9 +14,9 @@ public class SensorData {
 
     private String ipAddress;
     private String macAddress;
-    private float coLevel;
-    private float smokeLevel;
-    private float lpgLevel;
+    private double coLevel;
+    private double smokeLevel;
+    private double lpgLevel;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
@@ -51,7 +51,7 @@ public class SensorData {
         this.macAddress = macAddress;
     }
 
-    public float getCoLevel() {
+    public double getCoLevel() {
         return coLevel;
     }
 
@@ -59,7 +59,7 @@ public class SensorData {
         this.coLevel = coLevel;
     }
 
-    public float getSmokeLevel() {
+    public double getSmokeLevel() {
         return smokeLevel;
     }
 
@@ -67,7 +67,7 @@ public class SensorData {
         this.smokeLevel = smokeLevel;
     }
 
-    public float getLpgLevel() {
+    public double getLpgLevel() {
         return lpgLevel;
     }
 

@@ -9,6 +9,45 @@
 <body>
 <div class="container">
     <h1 class="mt-5">Sensor Data</h1>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h5>Sum of CO Level: <span th:text="${sensorDataStatistics[0]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Sum of Smoke Level (ppm): <span th:text="${sensorDataStatistics[1]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Sum of LPG Level: <span th:text="${sensorDataStatistics[2]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Average of CO Level: <span th:text="${sensorDataStatistics[3]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Average of Smoke Level: <span th:text="${sensorDataStatistics[4]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Average of LPG Level: <span th:text="${sensorDataStatistics[5]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Max CO Level: <span th:text="${sensorDataStatistics[6]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Max Smoke Level: <span th:text="${sensorDataStatistics[7]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Max LPG Level: <span th:text="${sensorDataStatistics[8]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Min CO Level: <span th:text="${sensorDataStatistics[9]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Min Smoke Level: <span th:text="${sensorDataStatistics[10]}"></span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Min LPG Level: <span th:text="${sensorDataStatistics[11]}"></span></h5>
+        </div>
+    </div>
+</div>
     <table class="table table-striped mt-3">
         <thead>
         <tr>

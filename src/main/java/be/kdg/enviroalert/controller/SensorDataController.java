@@ -30,18 +30,25 @@ public class SensorDataController {
         LOG.info("Receive sensor data");
         String ipAddress = request.getRemoteAddr();
 
+        // Set the IP address for each sensor data
         for (SensorData sensorData : sensorDataList) {
             sensorData.setIpAddress(ipAddress);
         }
 
+        // Process and save the data
+        sensorDataService.processSensorData(sensorDataList);
         sensorDataService.saveAll(sensorDataList);
+
         return new ResponseEntity<>("Data received and saved successfully", HttpStatus.OK);
     }
 
     @GetMapping("/view")
     public String viewSensorData(Model model) {
         List<SensorData> sensorDataList = sensorDataService.getAllSensorData();
+        List<Double> sensorDataStatistics = sensorDataService.processSensorData(sensorDataList);
         model.addAttribute("sensorDataList", sensorDataList);
+        model.addAttribute("sensorDataStatistics", sensorDataStatistics);
         return "sensor-data";
     }
+
 }

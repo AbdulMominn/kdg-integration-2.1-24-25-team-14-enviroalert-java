@@ -9,4 +9,5 @@ public interface SensorDataService {
     void saveAll(List<SensorData> sensorDataList);
 
     List<SensorData> getAllSensorData();
+    List<Double> processSensorData(List<SensorData> sensorDataList);
 }
