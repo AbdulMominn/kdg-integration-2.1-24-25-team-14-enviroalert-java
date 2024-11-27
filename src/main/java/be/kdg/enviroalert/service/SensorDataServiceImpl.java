@@ -1,6 +1,8 @@
 package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.SensorData;
+import be.kdg.enviroalert.domain.designpattern.adapterpattern.EventAdapter;
+import be.kdg.enviroalert.domain.designpattern.adapterpattern.RawEvent;
 import be.kdg.enviroalert.domain.designpattern.compositepattern.CompositeProcessor;
 import be.kdg.enviroalert.domain.designpattern.factorypattern.ProcessorFactory;
 import be.kdg.enviroalert.domain.designpattern.strategypattern.DataEvent;
@@ -13,14 +15,17 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class    SensorDataServiceImpl implements SensorDataService {
+public class SensorDataServiceImpl implements SensorDataService {
     private static final Logger logger = LoggerFactory.getLogger(SensorDataService.class);
+
     @Autowired
     private SensorDataRepository sensorDataRepository;
 
-
     @Autowired
     private ProcessorFactory processorFactory;
+
+    @Autowired
+    private EventAdapter eventAdapter;
 
     @Override
     public void saveAll(List<SensorData> sensorDataList) {
@@ -62,23 +67,20 @@ public class    SensorDataServiceImpl implements SensorDataService {
 
     private void triggerEventProcessing(List<Double> statistics) {
         logger.info("Triggering event processing with the calculated statistics.");
-        List<Integer> sums = statistics.subList(0, 3).stream().map(Double::intValue).toList();
-        List<Integer> averages = statistics.subList(3, 6).stream().map(Double::intValue).toList();
-        List<Integer> maxValues = statistics.subList(6, 9).stream().map(Double::intValue).toList();
-        List<Integer> minValues = statistics.subList(9, 12).stream().map(Double::intValue).toList();
-        CompositeProcessor compositeProcessor = new CompositeProcessor();
-        compositeProcessor.addProcessor(processorFactory.createProcessor("SUM"));
-        compositeProcessor.addProcessor(processorFactory.createProcessor("AVERAGE"));
-        compositeProcessor.addProcessor(processorFactory.createProcessor("MAX"));
-        compositeProcessor.addProcessor(processorFactory.createProcessor("MIN"));
-        logger.debug("Processing SUM event.");
-        compositeProcessor.process(new DataEvent("SUM",sums));
-        logger.debug("Processing AVERAGE event.");
-        compositeProcessor.process(new DataEvent("AVERAGE", averages));
-        logger.debug("Processing MAX event.");
-        compositeProcessor.process(new DataEvent("MAX", maxValues));
-        logger.debug("Processing MIN event.");
-        compositeProcessor.process(new DataEvent("MIN", minValues));
+        processEvent("SUM", statistics.subList(0, 3));
+        processEvent("AVERAGE", statistics.subList(3, 6));
+        processEvent("MAX", statistics.subList(6, 9));
+        processEvent("MIN", statistics.subList(9, 12));
         logger.info("Event processing completed.");
+    }
+
+    private void processEvent(String eventType, List<Double> data) {
+        List<Integer> intValues = data.stream().map(Double::intValue).toList();
+        RawEvent rawEvent = new RawEvent(eventType, intValues);
+        DataEvent dataEvent = eventAdapter.adapt(rawEvent);
+        CompositeProcessor compositeProcessor = new CompositeProcessor();
+        compositeProcessor.addProcessor(processorFactory.createProcessor(eventType));
+        logger.debug("Processing {} event.", eventType);
+        compositeProcessor.process(dataEvent);
     }
 }
