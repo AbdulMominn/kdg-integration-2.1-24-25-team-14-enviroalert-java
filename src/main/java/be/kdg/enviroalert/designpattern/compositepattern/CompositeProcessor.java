@@ -1,8 +1,7 @@
-package be.kdg.enviroalert.domain.designpattern.compositepattern;
+package be.kdg.enviroalert.designpattern.compositepattern;
 
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataEvent;
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataProcessor;
-import org.springframework.stereotype.Component;
+import be.kdg.enviroalert.designpattern.strategypattern.DataEvent;
+import be.kdg.enviroalert.designpattern.strategypattern.DataProcessor;
 
 import java.util.ArrayList;
 import java.util.List;

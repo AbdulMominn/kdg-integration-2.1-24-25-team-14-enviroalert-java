@@ -1,8 +1,7 @@
-package be.kdg.enviroalert.domain.designpattern.commandpattern;
+package be.kdg.enviroalert.designpattern.commandpattern;
 
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataEvent;
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataProcessor;
-import org.springframework.stereotype.Component;
+import be.kdg.enviroalert.designpattern.strategypattern.DataEvent;
+import be.kdg.enviroalert.designpattern.strategypattern.DataProcessor;
 
 public class ProcessCommand {
     private final DataProcessor processor;

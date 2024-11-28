@@ -1,11 +1,11 @@
 package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.SensorData;
-import be.kdg.enviroalert.domain.designpattern.adapterpattern.EventAdapter;
-import be.kdg.enviroalert.domain.designpattern.adapterpattern.RawEvent;
-import be.kdg.enviroalert.domain.designpattern.compositepattern.CompositeProcessor;
-import be.kdg.enviroalert.domain.designpattern.factorypattern.ProcessorFactory;
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataEvent;
+import be.kdg.enviroalert.adapter.EventAdapter;
+import be.kdg.enviroalert.adapter.RawEvent;
+import be.kdg.enviroalert.designpattern.compositepattern.CompositeProcessor;
+import be.kdg.enviroalert.designpattern.factorypattern.ProcessorFactory;
+import be.kdg.enviroalert.designpattern.strategypattern.DataEvent;
 import be.kdg.enviroalert.repository.SensorDataRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

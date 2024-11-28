@@ -1,4 +1,4 @@
-package be.kdg.enviroalert.domain.designpattern.strategypattern;
+package be.kdg.enviroalert.designpattern.strategypattern;
 
 import java.util.List;
 

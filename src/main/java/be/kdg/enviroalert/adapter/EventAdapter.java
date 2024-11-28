@@ -1,6 +1,6 @@
-package be.kdg.enviroalert.domain.designpattern.adapterpattern;
+package be.kdg.enviroalert.adapter;
 
-import be.kdg.enviroalert.domain.designpattern.strategypattern.DataEvent;
+import be.kdg.enviroalert.designpattern.strategypattern.DataEvent;
 import org.springframework.stereotype.Component;
 
 @Component
