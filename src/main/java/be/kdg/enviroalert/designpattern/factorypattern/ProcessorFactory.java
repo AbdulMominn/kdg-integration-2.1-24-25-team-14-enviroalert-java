@@ -1,7 +1,6 @@
 package be.kdg.enviroalert.designpattern.factorypattern;
 
 import be.kdg.enviroalert.designpattern.strategypattern.*;
-import be.kdg.enviroalert.domain.designpattern.strategypattern.*;
 import org.springframework.stereotype.Component;
 
 @Component
