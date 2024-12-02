@@ -81,6 +81,7 @@ public class SensorDataServiceImpl implements SensorDataService {
         CompositeProcessor compositeProcessor = new CompositeProcessor();
         compositeProcessor.addProcessor(processorFactory.createProcessor(eventType));
         logger.debug("Processing {} event.", eventType);
-        compositeProcessor.process(dataEvent);
+        compositeProcessor.
+                process(dataEvent);
     }
 }
