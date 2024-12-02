@@ -4,8 +4,10 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Entity
+@Table(name = "sensor_data")
 public class SensorData {
 
     @Id
@@ -13,7 +15,7 @@ public class SensorData {
     private Long id;
 
     private String ipAddress;
-    private String macAddress;
+
     private double coLevel;
     private double smokeLevel;
     private double lpgLevel;
@@ -21,11 +23,12 @@ public class SensorData {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
 
-    @OneToOne(mappedBy = "sensorData")
-    private WifiData wifiData;
+    @ManyToOne
+    @JoinColumn(name = "sensor_mac", referencedColumnName = "mac_address")
+    private Sensor sensor;
 
-    public SensorData() {}
-
+    public SensorData() {
+    }
 
     public Long getId() {
         return id;
@@ -43,19 +46,11 @@ public class SensorData {
         this.ipAddress = ipAddress;
     }
 
-    public String getMacAddress() {
-        return macAddress;
-    }
-
-    public void setMacAddress(String macAddress) {
-        this.macAddress = macAddress;
-    }
-
     public double getCoLevel() {
         return coLevel;
     }
 
-    public void setCoLevel(float coLevel) {
+    public void setCoLevel(double coLevel) {
         this.coLevel = coLevel;
     }
 
@@ -63,7 +58,7 @@ public class SensorData {
         return smokeLevel;
     }
 
-    public void setSmokeLevel(float smokeLevel) {
+    public void setSmokeLevel(double smokeLevel) {
         this.smokeLevel = smokeLevel;
     }
 
@@ -71,7 +66,7 @@ public class SensorData {
         return lpgLevel;
     }
 
-    public void setLpgLevel(float lpgLevel) {
+    public void setLpgLevel(double lpgLevel) {
         this.lpgLevel = lpgLevel;
     }
 
@@ -83,24 +78,36 @@ public class SensorData {
         this.timestamp = timestamp;
     }
 
-    public WifiData getWifiData() {
-        return wifiData;
+    public Sensor getSensor() {
+        return sensor;
     }
 
-    public void setWifiData(WifiData wifiData) {
-        this.wifiData = wifiData;
+    public void setSensor(Sensor sensor) {
+        this.sensor = sensor;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        SensorData that = (SensorData) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 
     @Override
     public String toString() {
         return "SensorData{" +
-                "ipAddress='" + ipAddress + '\'' +
-                ", macAddress='" + macAddress + '\'' +
+                "id=" + id +
+                ", ipAddress='" + ipAddress + '\'' +
                 ", coLevel=" + coLevel +
                 ", smokeLevel=" + smokeLevel +
                 ", lpgLevel=" + lpgLevel +
                 ", timestamp=" + timestamp +
-                ", wifiData=" + wifiData +
                 '}';
     }
 }

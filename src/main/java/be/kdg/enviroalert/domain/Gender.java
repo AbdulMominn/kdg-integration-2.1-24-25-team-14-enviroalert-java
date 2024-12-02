@@ -1,8 +1,9 @@
 package be.kdg.enviroalert.domain;
 
 public enum Gender {
-    Male("Male"),
-    Female("Female");
+    MALE("Male"),
+    FEMALE("Female"),
+    OTHER("Other");
     private String displayName;
 
     Gender(String displayName) {

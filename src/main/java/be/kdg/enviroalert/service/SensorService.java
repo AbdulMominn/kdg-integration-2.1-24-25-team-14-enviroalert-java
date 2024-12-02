@@ -1,0 +1,12 @@
+package be.kdg.enviroalert.service;
+
+import be.kdg.enviroalert.domain.Sensor;
+
+import java.util.List;
+
+public interface SensorService {
+    void saveAll(List<Sensor> sensorList);
+    List<Sensor> getAllSensors();
+    Sensor getSensorByMacAddress(String MacAddress);
+    List<Sensor> getSensorsByStatus(String status);
+}

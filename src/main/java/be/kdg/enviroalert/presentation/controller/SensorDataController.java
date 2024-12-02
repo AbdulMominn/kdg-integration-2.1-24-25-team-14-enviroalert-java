@@ -1,4 +1,4 @@
-package be.kdg.enviroalert.controller;
+package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.SensorData;
 import be.kdg.enviroalert.service.SensorDataService;
@@ -49,40 +49,5 @@ public class SensorDataController {
         model.addAttribute("sensorDataList", sensorDataList);
         model.addAttribute("sensorDataStatistics", sensorDataStatistics);
         return "sensor-data";
-    }
-
-    @GetMapping("/contact")
-    public String showContactPage() {
-        return "contact";
-    }
-
-    @GetMapping("/FAQ")
-    public String showFaqPage() {
-        return "FAQ";
-    }
-
-    @GetMapping("/GasLeakReports")
-    public String showReportsPage() {
-        return "gasLeakReports";
-    }
-
-    @GetMapping("/Guide")
-    public String showGuidePage() {
-        return "guide";
-    }
-
-    @GetMapping("/Index")
-    public String showIndexPage() {
-        return "index";
-    }
-
-    @GetMapping("/Home")
-    public String showHomePage() {
-        return "MainPage";
-    }
-
-    @GetMapping("/team")
-    public String showTeamPage() {
-        return "team";
     }
 }

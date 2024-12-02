@@ -1,0 +1,96 @@
+package be.kdg.enviroalert.domain;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+@Entity
+@Table(name="sensors")
+public class Sensor {
+
+    @Id
+    @Column(name = "mac_address")
+    private String macAddress;
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+    @ManyToOne
+    @JoinColumn(name="user_id",nullable = false)
+    private User user;
+
+    @OneToMany(mappedBy = "sensor",cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SensorData> sensorDataList;
+
+    public Sensor() {}
+
+    public String getMacAddress() {
+        return macAddress;
+    }
+
+    public void setMacAddress(String macAddress) {
+        this.macAddress = macAddress;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public List<SensorData> getSensorData() {
+        return sensorDataList;
+    }
+
+    public void setSensorData(List<SensorData> sensorDataList) {
+        this.sensorDataList = sensorDataList;
+    }
+
+    public void addSensorData(SensorData sensorData) {
+        if (sensorData == null) sensorDataList = new ArrayList<>();
+        sensorDataList.add(sensorData);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Sensor sensor = (Sensor) o;
+        return Objects.equals(macAddress, sensor.macAddress);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(macAddress);
+    }
+
+    @Override
+    public String toString() {
+        return "Sensor{" +
+                ", macAddress='" + macAddress + '\'' +
+                ", name='" + name + '\'' +
+                ", status=" + status +
+                ", user=" + user +
+                '}';
+    }
+}
