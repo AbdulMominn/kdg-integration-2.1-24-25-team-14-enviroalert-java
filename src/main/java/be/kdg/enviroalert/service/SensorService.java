@@ -5,6 +5,7 @@ import be.kdg.enviroalert.domain.Sensor;
 import java.util.List;
 
 public interface SensorService {
+    void addSensor(Sensor sensor);
     void saveAll(List<Sensor> sensorList);
     List<Sensor> getAllSensors();
     Sensor getSensorByMacAddress(String MacAddress);

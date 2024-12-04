@@ -29,6 +29,7 @@ dependencies {
     runtimeOnly("com.h2database:h2")
     runtimeOnly("org.postgresql:postgresql")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.webjars:webjars-locator-core:0.48")
 }
 
 tasks.withType<Test> {

@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>EnviroAlert</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-    <!--    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >-->
-<!--    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>-->
-<!--    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>-->
-<!--    <link rel="stylesheet" th:href="@{/css/images/style.css}">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>-->
+
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
     <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   </head>
   <body>
-    <script src="../static/javascript/index.js"></script>
+    <script src="/javascript/index.js"></script>
 
         <div class="wrapper">
 
@@ -34,22 +36,22 @@
                             <div class="mx-auto">
                                 <ul class="navbar-nav ">
                                     <li class="nav-item mx-5">
-                                        <a class="nav-link active text-white" aria-current="page" href="MainPage.html">Home</a>
+                                        <a class="nav-link active text-white" aria-current="page" href="/Home">Home</a>
                                     </li>
                                     <li class="nav-item mx-5">
-                                        <a class="nav-link text-white" href="gasLeakReports.html">Gas Leaks Reports</a>
+                                        <a class="nav-link text-white" href="/GasLeakReports">Gas Leaks Reports</a>
                                     </li>
                                     <li class="nav-item mx-5 ">
-                                        <a class="nav-link text-white" href="contact.html">Contact</a>
+                                        <a class="nav-link text-white" href="/contact">Contact</a>
                                     </li>
                                     <li class="nav-item mx-5">
-                                        <a class="nav-link text-white" href="team.html">Team</a>
+                                        <a class="nav-link text-white" href="/team">Team</a>
                                     </li>
                                     <li class="nav-item mx-5">
-                                        <a class="nav-link text-white" href="FAQ.html">FAQ</a>
+                                        <a class="nav-link text-white" href="/FAQ">FAQ</a>
                                     </li>
                                     <li class="nav-item mx-5">
-                                        <a class="nav-link text-white" href="guide.html">Guide & Install</a>
+                                        <a class="nav-link text-white" href="/Guide">Guide & Install</a>
                                     </li>
                                 </ul>
                             </div>
@@ -73,21 +75,79 @@
                         <p>This is our webpage we are working on a project <br> please feel free to explore and read about our product.<br> Don't forget to donate so that we can make more awesome products in future.</p>
 
 
-                        <button class="animated-button">
+                        <!--BUTTON-->
+                        <button class="animated-button" data-bs-toggle="modal" data-bs-target="#hiddenFormModal">
                             <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                         d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
                                 ></path>
                             </svg>
-                            <span class="text">Donate</span>
+                            <span class="text">Add Arduino</span>
                             <span class="circle"></span>
-
                             <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                         d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"
                                 ></path>
                             </svg>
                         </button>
+
+                        <!-- Hidden Form Modal -->
+                        <div class="modal fade" id="hiddenFormModal" tabindex="-1" aria-labelledby="hiddenFormLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h3 class="modal-title text-black" id="hiddenFormLabel">Arduino Form</h3>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form th:action="@{/addArduino}" method="post">
+                                            <div class="mb-3">
+                                                <label for="arduinoName" class="form-label text-black">Arduino Name</label>
+                                                <input type="text" class="form-control" id="arduinoName" name="arduinoName" placeholder="Enter name" required>
+                                                <div id="NameHelp" class="form-text">You can name your arduino based on the rooms or anything you like.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="arduinoMacAddress" class="form-label text-black">MacAddress</label>
+                                                <input class="form-control" id="arduinoMacAddress" name="arduinoMacAddress" placeholder="Enter The MacAddress" required>
+                                                <div id="MacHelp" class="form-text">You can find MacAddress at the back of the Device</div>
+                                            </div>
+                                            <button type="submit" class="btn btn-success">Add</button>
+                                        </form>
+                                        <hr>
+                                        <div class="mb-3">
+                                            <h4 class="text-black">Arduino Owned</h4>
+                                            <ul class="p-0">
+                                                <li class="text-black" th:each="arduino : ${arduinos}">
+                                                    <strong class="text-black">Name:</strong> <span class="text-black" th:text="${arduino.name}"></span>
+                                                    <br>
+                                                    <strong class="text-black">MAC Address:</strong> <span class="text-black" th:text="${arduino.macAddress}"></span>
+
+                                                </li>
+                                            </ul>
+                                        </div>
+<!--                                        <div class="mb-3">-->
+<!--                                            <h4 class="text-black">Arduino Owned</h4>-->
+<!--                                            &lt;!&ndash; Table to display the Arduino list &ndash;&gt;-->
+<!--                                            <table class="table">-->
+<!--                                                <thead>-->
+<!--                                                <tr>-->
+<!--                                                    <th>Name</th>-->
+<!--                                                    <th>MAC Address</th>-->
+<!--                                                </tr>-->
+<!--                                                </thead>-->
+<!--                                                <tbody>-->
+<!--                                                &lt;!&ndash; Iterate through each arduino and display it in a table row &ndash;&gt;-->
+<!--                                                <tr th:each="arduino : ${arduinos}">-->
+<!--                                                    <td th:text="${arduino.name}"></td>-->
+<!--                                                    <td th:text="${arduino.macAddress}"></td>-->
+<!--                                                </tr>-->
+<!--                                                </tbody>-->
+<!--                                            </table>-->
+<!--                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
 
                     </div>
@@ -100,7 +160,7 @@
 
                     <div class="contentbox1-section1">
 
-                        <img src="../static/css/images/sensor-3.png" alt="sensorlogo" width="40px">
+                        <img src="/css/images/sensor-3.png" alt="sensorlogo" width="40px">
                         <p>Our sensor MQ2 detects carbon mono-oxcide, Methane, Propane and Smoke, Making it relaibale and more effective</p>
 
 
@@ -108,14 +168,14 @@
 
                     <div class="contentbox2-section1">
 
-                        <img src="../static/css/images/safety.png" alt="sensorlogo" width="40px">
+                        <img src="/css/images/safety.png" alt="sensorlogo" width="40px">
                         <p>Providing early warnings of leaks. This improves safety by reducing the risk of gas-related hazards.</p>
 
                     </div>
 
                     <div class="contentbox3-section1">
 
-                        <img src="../static/css/images/weather.png" alt="sensorlogo" width="43px">
+                        <img src="/css/images/weather.png" alt="sensorlogo" width="43px">
                         <p>Enviro Alert is reliable in all weather conditions, ensuring accurate gas detection even with temperature and humidity changes.</p>
 
                     </div>
@@ -128,7 +188,6 @@
 
 
                     <div class="content-section2">
-
 
 
                     </div>
@@ -148,7 +207,6 @@
                 <section class = "section3">
 
 
-
                     <div class="contentbox-section3 text-center">
 
                         <h5 class="mt-5">OUR MISSION & GOAL</h5>
@@ -160,11 +218,11 @@
 
                     <div class="content-section3 ">
 
-                        <img src="../static/css/images/Screenshot%202024-11-25%20153456.png" width="140px">
-                        <img src="../static/css/images/Screenshot%202024-11-25%20153513.png">
-                        <img src="../static/css/images/Screenshot%202024-11-25%20153525.png">
-                        <img src="../static/css/images/Screenshot%202024-11-25%20153530.png">
-                        <img src="../static/css/images/Screenshot%202024-11-25%20153536.png">
+                        <img src="/css/images/Screenshot%202024-11-25%20153456.png" width="140px">
+                        <img src="/css/images/Screenshot%202024-11-25%20153513.png">
+                        <img src="/css/images/Screenshot%202024-11-25%20153525.png">
+                        <img src="/css/images/Screenshot%202024-11-25%20153530.png">
+                        <img src="/css/images/Screenshot%202024-11-25%20153536.png">
                     </div>
 
 
@@ -179,20 +237,20 @@
                     <div class="offering">
                         <h6 style="color: black;">Enviro Alert</h6>
                         <h2 style="color: black;">What Do We Offer </h2>
-                        <img src="../static/css/images/arrow-direction.png" alt="" width="40px">
+                        <img src="/css/images/arrow-direction.png" alt="" width="40px">
                     </div>
 
 
                     <div class="contentbox1-section4">
 
-                        <img src="../static/css/images/certified.png" alt="certifiedlogo" width="40px">
+                        <img src="/css/images/certified.png" alt="certifiedlogo" width="40px">
                         <h2>3 Years Warrenty</h2>
 
                     </div>
 
                     <div class="contentbox2-section4">
 
-                        <img src="../static/css/images/money.png" alt="moneylogo" width="40px">
+                        <img src="/css/images/money.png" alt="moneylogo" width="40px">
                         <h2>Cheaper</h2>
                         <p>Our device is the cheapest of them all and offers more.</p>
 
@@ -200,7 +258,7 @@
 
                     <div class="contentbox3-section4">
 
-                        <img src="../static/css/images/team.png" alt="teamlogo" width="43px">
+                        <img src="/css/images/team.png" alt="teamlogo" width="43px">
                         <h2>Team of Students</h2>
                         <p>Developed by 2nd year students</p>
 
@@ -215,7 +273,6 @@
 
         </div>
 
-
         <footer class="footer text-white pt-5 opacity-100 ">
             <div class="container">
                 <div class="row justify-content-evenly">
@@ -227,10 +284,10 @@
                     <div class="col-md-4 mb-3 ">
                         <h4 class="text-uppercase">Quick Links</h4>
                         <ul class="list-unstyled">
-                            <li><a href="MainPage.html" class="text-light text-decoration-none">Home</a></li>
-                            <li><a href="FAQ.html" class="text-light text-decoration-none">FAQ</a></li>
-                            <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
-                            <li><a href="guide.html" class="text-light text-decoration-none">Guide & Installation</a></li>
+                            <li><a href="/Home" class="text-light text-decoration-none">Home</a></li>
+                            <li><a href="/FAQ" class="text-light text-decoration-none">FAQ</a></li>
+                            <li><a href="/contact" class="text-light text-decoration-none">Contact</a></li>
+                            <li><a href="/Guide" class="text-light text-decoration-none">Guide & Installation</a></li>
                         </ul>
                     </div>
 

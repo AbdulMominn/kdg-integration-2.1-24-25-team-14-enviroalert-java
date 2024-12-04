@@ -143,13 +143,13 @@ main{
 .faq_div{
     height: 300px;
     background-color: dimgray;
-    background-image: url("/static/css/images/download.gif");
+    background-image: url("images/download.gif");
     background-position: center 70% ;
     background-size: cover;
 }
 .contact_div{
     height: 300px;
-    background-image: url("/static/css/images/contactimg.jpg");
+    background-image: url("images/contactimg.jpg");
     background-position: right ;
     /*background-repeat: no-repeat; !* Prevent repeating of the image *!*/
 }
@@ -889,4 +889,68 @@ h2{
 .social_all{
     display: flex;
     justify-content: space-evenly;
+}
+
+.guide_main_div_parent{
+    /*border: 5px solid crimson ;*/
+}
+
+.guide_main_div_child{
+    /*border: 3px solid crimson;*/
+    border-radius: 50px;
+    width: 50%;
+    padding: 40px ;
+
+}
+
+.step1, .step2 , .step3, .step4, .step5{
+    border-radius: 40px;
+    transition: transform 0.8s ease;
+}
+.step1:hover, .step2:hover , .step3:hover, .step4:hover, .step5:hover{
+    transform: scale(1.04);
+}
+
+.GuideIMAGE_and_header_div{
+    background-image: url("images/deliverykiki.jpg");
+    height: 300px;
+    background-size: cover;
+    background-position: center 60%;
+}
+
+.GuideTEXT{
+    height: 400px;
+}
+
+.Signup_Main{
+    height: 100vh;
+}
+.Signup_Main_div1, .Signup_Main_div2{
+    width: 50%;
+    height: 100vh;
+}
+
+.bannerForBoth{
+    background-image: url("images/Night City Train.gif");
+    /*background-position: center;*/
+    background-size: cover;
+    height: 100vh;
+    /*width: 50%;*/
+}
+.signup_form{
+    width: 40%;
+}
+
+
+.GasLeakReportIMAGE_and_header_div{
+    background-image: url("images/gasleakpagebanner.jpg");
+    height: 300px;
+    background-size: cover;
+    background-position: center 60%;
+}
+.GasLeakReportTEXT{
+    height: 400px;
+}
+.GasleakChart{
+    height: 700px;
 }

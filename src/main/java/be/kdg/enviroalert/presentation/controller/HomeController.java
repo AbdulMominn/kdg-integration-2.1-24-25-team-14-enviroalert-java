@@ -26,11 +26,6 @@ public class HomeController {
         return "guide";
     }
 
-    @GetMapping("/Index")
-    public String showIndexPage() {
-        return "index";
-    }
-
     @GetMapping("/Home")
     public String showHomePage() {
         return "MainPage";
@@ -40,4 +35,18 @@ public class HomeController {
     public String showTeamPage() {
         return "team";
     }
+
+    @GetMapping("/Signup")
+    public String SignUpPage() { return "CreateUser"; }
+
+    @GetMapping("/Login")
+    public String LoginPage() { return "LoginUser"; }
+
+    ////for tracer bullet
+    @GetMapping("/index")
+    public String showIndexPage() {
+        return "index";
+    }
+
+
 }

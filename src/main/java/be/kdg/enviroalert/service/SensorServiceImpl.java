@@ -18,6 +18,11 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
+    public void addSensor(Sensor sensor) {
+        sensorRepository.save(sensor);
+    }
+
+    @Override
     public void saveAll(List<Sensor> sensorList) {
         sensorRepository.saveAll(sensorList);
     }
