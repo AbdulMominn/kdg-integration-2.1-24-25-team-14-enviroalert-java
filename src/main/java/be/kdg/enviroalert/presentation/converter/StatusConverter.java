@@ -9,8 +9,7 @@ public class StatusConverter implements Converter<String, Status> {
         if (source == null || source.isEmpty()) return null;
         if (source.toUpperCase().startsWith("A")) return Status.ACTIVE;
         if (source.toUpperCase().startsWith("I")) return Status.INACTIVE;
-        if (source.toUpperCase().startsWith("F")) return Status.FAULTY;
-        if (source.toUpperCase().startsWith("M")) return Status.MAINTENANCE;
+        if (source.toUpperCase().startsWith("F")) return Status.WARNING;
         throw new IllegalArgumentException("Invalid status value: " + source);
     }
 }
