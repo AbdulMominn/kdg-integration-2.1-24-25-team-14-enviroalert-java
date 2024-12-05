@@ -18,6 +18,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User createUser(User user) {
+        return userRepository.save(user);
+    }
+
+    @Override
     public void saveAll(List<User> userList) {
         userRepository.saveAll(userList);
     }

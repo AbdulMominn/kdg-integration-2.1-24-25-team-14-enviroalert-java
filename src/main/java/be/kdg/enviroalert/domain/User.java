@@ -18,9 +18,6 @@ public class User {
     private String password;
     private String email;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING,pattern = "yyyy-MM-dd")
-    private LocalDate dateOfBirth;
-
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
@@ -66,13 +63,6 @@ public class User {
         this.email = email;
     }
 
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
 
     public Gender getGender() {
         return gender;
@@ -111,7 +101,6 @@ public class User {
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", email='" + email + '\'' +
-                ", dateOfBirth=" + dateOfBirth +
                 ", gender=" + gender +
                 '}';
     }

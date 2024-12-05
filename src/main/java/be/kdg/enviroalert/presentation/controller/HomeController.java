@@ -36,8 +36,8 @@ public class HomeController {
         return "team";
     }
 
-    @GetMapping("/Signup")
-    public String SignUpPage() { return "CreateUser"; }
+//    @GetMapping("/Signup")
+//    public String SignUpPage() { return "CreateUser"; }
 
     @GetMapping("/Login")
     public String LoginPage() { return "LoginUser"; }

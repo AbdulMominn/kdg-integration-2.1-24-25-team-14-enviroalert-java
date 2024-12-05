@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
+    User createUser(User user);
     void saveAll(List<User> userList);
     List<User> getAllUsers();
     Optional<User> getUserByUsername(String username);

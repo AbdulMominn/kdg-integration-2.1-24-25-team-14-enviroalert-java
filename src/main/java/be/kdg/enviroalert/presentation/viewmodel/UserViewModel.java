@@ -1,7 +1,7 @@
 package be.kdg.enviroalert.presentation.viewmodel;
 
+import be.kdg.enviroalert.domain.Gender;
 import jakarta.validation.constraints.*;
-import java.time.LocalDate;
 
 public class UserViewModel {
 
@@ -15,13 +15,28 @@ public class UserViewModel {
     @Email(message = "Email should be valid!")
     private String email;
 
-    @NotNull(message = "Date of Birth is mandatory!")
-    private LocalDate dateOfBirth;
+    @NotBlank(message = "Password is mandatory!")
+    @Min(value = 6, message = "Password should at least have 6 characters")
+    @Max(value = 20, message = "Password exceeds the limit!")
+    private String password;
 
-    @NotBlank(message = "Gender cannot be null!")
-    private String gender;
+    @NotBlank(message = "Re-entered password is mandatory!")
+    private String rePassword;
 
-    public UserViewModel() {}
+    @NotNull(message = "Gender cannot be null!")
+    private Gender gender;
+
+
+    public UserViewModel() {
+    }
+
+    public UserViewModel(String username, String email, String password, String rePassword, Gender gender) {
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.rePassword = rePassword;
+        this.gender = gender;
+    }
 
     public Long getId() {
         return id;
@@ -47,30 +62,38 @@ public class UserViewModel {
         this.email = email;
     }
 
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
+    public String getPassword() {
+        return password;
     }
 
-    public void setDateOfBirth(LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public String getGender() {
+    public String getRePassword() {
+        return rePassword;
+    }
+
+    public void setRePassword(String rePassword) {
+        this.rePassword = rePassword;
+    }
+
+    public Gender getGender() {
         return gender;
     }
 
-    public void setGender(String gender) {
+    public void setGender(Gender gender) {
         this.gender = gender;
     }
 
     @Override
     public String toString() {
         return "UserViewModel{" +
-                "id=" + id +
-                ", username='" + username + '\'' +
+                "username='" + username + '\'' +
                 ", email='" + email + '\'' +
-                ", dateOfBirth=" + dateOfBirth +
-                ", gender='" + gender + '\'' +
+                ", password='" + password + '\'' +
+                ", rePassword='" + rePassword + '\'' +
+                ", gender=" + gender +
                 '}';
     }
 }
