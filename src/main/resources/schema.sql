@@ -23,7 +23,8 @@ CREATE TABLE sensors
 -- Create sensor_data table with a foreign key reference to sensors
 CREATE TABLE sensor_data
 (
-    sensor_data_id                 INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sensor_data_id  INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    ip_address VARCHAR(100) NOT NULL ,
     co_level           REAL,
     lpg_level          REAL,
     smoke_level        REAL,

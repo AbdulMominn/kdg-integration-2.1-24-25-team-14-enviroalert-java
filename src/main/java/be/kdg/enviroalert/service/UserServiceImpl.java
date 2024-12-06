@@ -18,6 +18,16 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User findByID(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public User findByName(String name) {
+        return userRepository.findByUsername(name).orElse(null);
+    }
+
+    @Override
     public User createUser(User user) {
         return userRepository.save(user);
     }

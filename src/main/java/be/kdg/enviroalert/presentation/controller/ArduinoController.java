@@ -20,6 +20,7 @@ public class ArduinoController {
     @PostMapping("/addArduino")
     public String addArduino(@RequestParam("arduinoName") String arduinoName,
                              @RequestParam("arduinoMacAddress") String arduinoMacAddress) {
+        Sensor sensor=new Sensor();
         sensor.setName(arduinoName);
         sensor.setMacAddress(arduinoMacAddress);
         sensor.setStatus(Status.ACTIVE);

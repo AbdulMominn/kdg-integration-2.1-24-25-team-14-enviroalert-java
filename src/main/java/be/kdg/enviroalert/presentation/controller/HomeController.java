@@ -35,12 +35,9 @@ public class HomeController {
     public String showTeamPage() {
         return "team";
     }
-
-//    @GetMapping("/Signup")
-//    public String SignUpPage() { return "CreateUser"; }
-
-    @GetMapping("/Login")
-    public String LoginPage() { return "LoginUser"; }
+//
+//    @GetMapping("/Login")
+//    public String LoginPage() { return "LoginUser"; }
 
     ////for tracer bullet
     @GetMapping("/index")

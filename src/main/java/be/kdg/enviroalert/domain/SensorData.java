@@ -12,6 +12,7 @@ public class SensorData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "sensor_data_id")
     private Long id;
 
     private String ipAddress;
@@ -24,7 +25,7 @@ public class SensorData {
     private LocalDateTime timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "sensor_mac", referencedColumnName = "mac_address")
+    @JoinColumn(name = "mac_address", referencedColumnName = "mac_address")
     private Sensor sensor;
 
     public SensorData() {

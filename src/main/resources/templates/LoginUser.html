@@ -29,11 +29,11 @@
         <h1 class="text-black">LOGIN</h1>
         <div class="signup_form text-center">
 
-            <form>
+            <form th:action="@{/Username}" method="post">
                 <!-- Username -->
                 <div class="form-group">
                     <label for="username" class="text-black">Username</label>
-                    <input type="text" class="form-control bg-primary-subtle rounded-5" id="username" placeholder="Enter Username" required>
+                    <input type="text" class="form-control bg-primary-subtle rounded-5" id="username" name="username" placeholder="Enter Username" required>
                 </div>
 
                 <!-- Password -->
