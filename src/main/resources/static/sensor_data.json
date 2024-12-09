@@ -1,0 +1,150 @@
+[
+  {
+    "timestamp": "2024-12-01T12:00:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 0.5,
+    "smokeLevel": 1.2,
+    "lpgLevel": 0.7
+  },
+  {
+    "timestamp": "2024-12-01T12:10:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 0.6,
+    "smokeLevel": 1.1,
+    "lpgLevel": 0.8
+  },
+  {
+    "timestamp": "2024-12-01T12:20:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 0.7,
+    "smokeLevel": 1.3,
+    "lpgLevel": 0.9
+  },
+  {
+    "timestamp": "2024-12-01T12:30:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 0.8,
+    "smokeLevel": 1.4,
+    "lpgLevel": 1.0
+  },
+  {
+    "timestamp": "2024-12-01T12:40:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 0.9,
+    "smokeLevel": 1.5,
+    "lpgLevel": 1.1
+  },
+  {
+    "timestamp": "2024-12-01T12:50:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.0,
+    "smokeLevel": 1.6,
+    "lpgLevel": 1.2
+  },
+  {
+    "timestamp": "2024-12-01T13:00:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.1,
+    "smokeLevel": 1.7,
+    "lpgLevel": 1.3
+  },
+  {
+    "timestamp": "2024-12-01T13:10:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.2,
+    "smokeLevel": 1.8,
+    "lpgLevel": 1.4
+  },
+  {
+    "timestamp": "2024-12-01T13:20:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.3,
+    "smokeLevel": 1.9,
+    "lpgLevel": 1.5
+  },
+  {
+    "timestamp": "2024-12-01T13:30:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.4,
+    "smokeLevel": 2.0,
+    "lpgLevel": 1.6
+  },
+  {
+    "timestamp": "2024-12-01T13:40:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.5,
+    "smokeLevel": 2.1,
+    "lpgLevel": 1.7
+  },
+  {
+    "timestamp": "2024-12-01T13:50:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.6,
+    "smokeLevel": 2.2,
+    "lpgLevel": 1.8
+  },
+  {
+    "timestamp": "2024-12-01T14:00:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.7,
+    "smokeLevel": 2.3,
+    "lpgLevel": 1.9
+  },
+  {
+    "timestamp": "2024-12-01T14:10:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.8,
+    "smokeLevel": 2.4,
+    "lpgLevel": 2.0
+  },
+  {
+    "timestamp": "2024-12-01T14:20:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 1.9,
+    "smokeLevel": 2.5,
+    "lpgLevel": 2.1
+  },
+  {
+    "timestamp": "2024-12-01T14:30:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.0,
+    "smokeLevel": 2.6,
+    "lpgLevel": 2.2
+  },
+  {
+    "timestamp": "2024-12-01T14:40:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.1,
+    "smokeLevel": 2.7,
+    "lpgLevel": 2.3
+  },
+  {
+    "timestamp": "2024-12-01T14:50:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.2,
+    "smokeLevel": 2.8,
+    "lpgLevel": 2.4
+  },
+  {
+    "timestamp": "2024-12-01T15:00:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.3,
+    "smokeLevel": 2.9,
+    "lpgLevel": 2.5
+  },
+  {
+    "timestamp": "2024-12-01T15:10:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.4,
+    "smokeLevel": 3.0,
+    "lpgLevel": 2.6
+  },
+  {
+    "timestamp": "2024-12-01T15:20:00",
+    "macAddress": "00:1A:7D:DA:71:13",
+    "coLevel": 2.5,
+    "smokeLevel": 3.1,
+    "lpgLevel": 2.7
+  }
+]
+

@@ -12,8 +12,7 @@ public class SensorData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "sensor_data_id")
-    private Long id;
+    private Long sensor_data_id;
 
     private String ipAddress;
 
@@ -32,11 +31,11 @@ public class SensorData {
     }
 
     public Long getId() {
-        return id;
+        return sensor_data_id;
     }
 
     public void setId(Long id) {
-        this.id = id;
+        this.sensor_data_id = id;
     }
 
     public String getIpAddress() {
@@ -92,18 +91,18 @@ public class SensorData {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         SensorData that = (SensorData) o;
-        return Objects.equals(id, that.id);
+        return Objects.equals(sensor_data_id, that.sensor_data_id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(sensor_data_id);
     }
 
     @Override
     public String toString() {
         return "SensorData{" +
-                "id=" + id +
+                "id=" + sensor_data_id +
                 ", ipAddress='" + ipAddress + '\'' +
                 ", coLevel=" + coLevel +
                 ", smokeLevel=" + smokeLevel +
