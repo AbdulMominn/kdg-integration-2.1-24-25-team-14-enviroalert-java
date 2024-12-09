@@ -70,7 +70,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/login", "/logout") // Disable CSRF for specific paths if needed
+                        .ignoringRequestMatchers("/login", "/logout", "/api/sensor-data/data") // Disable CSRF for specific paths if needed
                 )
                 .authorizeRequests(auth -> auth
                         .requestMatchers("/Signup", "/Login", "/Home", "/css/**", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
