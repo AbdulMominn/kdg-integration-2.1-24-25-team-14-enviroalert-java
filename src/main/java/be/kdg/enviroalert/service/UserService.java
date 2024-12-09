@@ -11,7 +11,7 @@ public interface UserService {
     User createUser(User user);
     void saveAll(List<User> userList);
     List<User> getAllUsers();
-    Optional<User> getUserByUsername(String username);
+    User getUserByUsername(String username);
     Optional<User> getUserByEmail(String email);
     void deleteUser(Long id);
 }

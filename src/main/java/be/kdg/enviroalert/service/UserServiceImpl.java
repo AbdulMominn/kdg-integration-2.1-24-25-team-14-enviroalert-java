@@ -2,7 +2,6 @@ package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.User;
 import be.kdg.enviroalert.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,8 +23,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findByName(String name) {
-        return userRepository.findByUsername(name).orElse(null);
+        return userRepository.findByUsername(name);
     }
+
 
     @Override
     public User createUser(User user) {
@@ -43,10 +43,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Optional<User> getUserByUsername(String username) {
+    public User getUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 
+//    @Override
+//    public User getUserByEmail(String email) {
+//        return userRepository.findByEmail(email);
+//    }
     @Override
     public Optional<User> getUserByEmail(String email) {
         return userRepository.findByEmail(email);
@@ -56,4 +60,7 @@ public class UserServiceImpl implements UserService {
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
+
+
+
 }

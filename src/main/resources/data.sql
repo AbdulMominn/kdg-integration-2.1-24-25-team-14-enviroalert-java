@@ -1,7 +1,9 @@
 INSERT INTO users (username, email, gender, password)
 VALUES
-    ('johndoe', 'john.doe@example.com', 'Male', 'password123'),
-    ('janedoe', 'jane.doe@example.com', 'Female', 'password456');
+    ('johndoe', 'john.doe@example.com', 'MALE', 'password123'),
+    ('janedoe', 'jane.doe@example.com', 'FEMALE', 'password456');
+
+
 
 INSERT INTO sensors (mac_address, name, status, user_id)
 VALUES

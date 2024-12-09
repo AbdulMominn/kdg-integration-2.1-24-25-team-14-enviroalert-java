@@ -14,22 +14,22 @@ public class LoginController {
 
     private static final Logger logger = LoggerFactory.getLogger(LoginController.class);
 
-    private final UserService userService;
-
-    public LoginController(UserService userService) {
-        this.userService = userService;
-    }
+//    private final UserService userService;
+//
+//    public LoginController(UserService userService) {
+//        this.userService = userService;
+//    }
     @RequestMapping("/Login")
     public String login(Model model) {
         model.addAttribute("user", new User());
         return "LoginUser";
     }
 
-        @PostMapping("/Username")
-        public String getUserById(@RequestParam @PathVariable String username) {
-        User user= userService.findByName(username);
-        logger.debug("Displaying details for user with name{}", username);
-        return "redirect:/Home";
+//        @PostMapping("/Username")
+//        public String getUserById(@RequestParam @PathVariable String username) {
+//        User user= userService.findByName(username);
+//        logger.debug("Displaying details for user with name{}", username);
+//        return "redirect:/Home";
     }
 
-}
+

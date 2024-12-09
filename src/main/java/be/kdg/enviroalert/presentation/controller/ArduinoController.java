@@ -2,31 +2,61 @@ package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.Sensor;
 import be.kdg.enviroalert.domain.Status;
+import be.kdg.enviroalert.domain.User;
+import be.kdg.enviroalert.repository.UserRepository;
 import be.kdg.enviroalert.service.SensorService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Optional;
 
 @Controller
 public class ArduinoController {
     private final SensorService sensorService;
+    private final UserRepository userRepository;
 
     Sensor sensor=new Sensor();
+//
+    @GetMapping("/Home")
+    public String newArduino(Model model, @AuthenticationPrincipal UserDetails userDetails) {
+        String username=userDetails.getUsername();
+        User user=userRepository.findByUsername(username);
+        model.addAttribute("sensors", sensorService.getSensorsByUser(user));
+        return "MainPage";
+    }
 
-    public ArduinoController(SensorService sensorService) {
+    public ArduinoController(SensorService sensorService, UserRepository userRepository) {
         this.sensorService = sensorService;
+        this.userRepository = userRepository;
     }
 
     @PostMapping("/addArduino")
     public String addArduino(@RequestParam("arduinoName") String arduinoName,
-                             @RequestParam("arduinoMacAddress") String arduinoMacAddress) {
-        Sensor sensor=new Sensor();
+                             @RequestParam("arduinoMacAddress") String arduinoMacAddress
+                             ) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        String username = userDetails.getUsername();
+        User user = userRepository.findByUsername(username);
+
+        Sensor sensor= new Sensor();
         sensor.setName(arduinoName);
         sensor.setMacAddress(arduinoMacAddress);
         sensor.setStatus(Status.ACTIVE);
+        sensor.setUser(user);
+        System.out.println(sensor);
         sensorService.addSensor(sensor);
         System.out.println("Added Arduino: " + arduinoName + " with MAC " + arduinoMacAddress);
         System.out.println("Current List: " + sensorService.getAllSensors());
         return "redirect:/Home";
     }
+
 }

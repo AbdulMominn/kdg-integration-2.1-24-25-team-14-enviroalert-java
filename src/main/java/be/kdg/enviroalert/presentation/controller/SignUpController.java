@@ -2,9 +2,13 @@ package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.Gender;
 import be.kdg.enviroalert.domain.User;
+import be.kdg.enviroalert.repository.UserRepository;
 import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
@@ -17,8 +21,20 @@ public class SignUpController {
 
     private final UserService userService;
 
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @PostMapping("/test-password")
+    @ResponseBody
+    public String testPassword(@RequestParam String rawPassword, @RequestParam String encodedPassword) {
+        boolean matches = passwordEncoder.matches(rawPassword, encodedPassword);
+        return matches ? "Password matches" : "Password does not match";
+    }
+
     public SignUpController(UserService userService) {
         this.userService = userService;
+
     }
 
     @RequestMapping("/Signup")
@@ -29,16 +45,18 @@ public class SignUpController {
     }
 
     @PostMapping("/SignupUser")
-    public String SignUpUser(@RequestParam("username") String username,
+    public String SignUpUser(@AuthenticationPrincipal @RequestParam("username") String username,
                              @RequestParam("password") String password,
                              @RequestParam("email") String email,
                              @RequestParam("gender") Gender gender) {
         User user = new User();
         user.setUsername(username);
-        user.setPassword(password);
+        user.setPassword(passwordEncoder.encode(password));
         user.setEmail(email);
         user.setGender(gender);
         userService.createUser(user);
         return "redirect:/Login";
+
+
     }
 }

@@ -29,7 +29,7 @@
         <h1 class="text-black">LOGIN</h1>
         <div class="signup_form text-center">
 
-            <form th:action="@{/Username}" method="post">
+            <form th:action="@{/login}" method="post">
                 <!-- Username -->
                 <div class="form-group">
                     <label for="username" class="text-black">Username</label>
@@ -39,7 +39,7 @@
                 <!-- Password -->
                 <div class="form-group">
                     <label for="password" class="text-black">Password</label>
-                    <input type="password" class="form-control bg-primary-subtle rounded-5" id="password" placeholder="Enter Password" required>
+                    <input type="password" class="form-control bg-primary-subtle rounded-5" id="password" name="password" placeholder="Enter Password" required>
                 </div>
 
                 <!-- Submit Button -->

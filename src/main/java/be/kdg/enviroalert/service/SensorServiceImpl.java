@@ -1,6 +1,7 @@
 package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.Sensor;
+import be.kdg.enviroalert.domain.User;
 import be.kdg.enviroalert.repository.SensorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,10 @@ public class SensorServiceImpl implements SensorService {
     @Override
     public void addSensor(Sensor sensor) {
         sensorRepository.save(sensor);
+    }
+
+    public List<Sensor> getSensorsByUser(User user) {
+        return sensorRepository.findAllByUser(user);
     }
 
     @Override

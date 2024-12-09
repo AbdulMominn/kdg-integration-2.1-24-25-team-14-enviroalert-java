@@ -117,10 +117,10 @@
                                         <div class="mb-3">
                                             <h4 class="text-black">Arduino Owned</h4>
                                             <ul class="p-0">
-                                                <li class="text-black" th:each="arduino : ${arduinos}">
-                                                    <strong class="text-black">Name:</strong> <span class="text-black" th:text="${arduino.name}"></span>
+                                                <li class="text-black" th:each="sensor : ${sensors}">
+                                                    <strong class="text-black">Name:</strong> <span class="text-black" th:text="${sensor.name}"></span>
                                                     <br>
-                                                    <strong class="text-black">MAC Address:</strong> <span class="text-black" th:text="${arduino.macAddress}"></span>
+                                                    <strong class="text-black">MAC Address:</strong> <span class="text-black" th:text="${sensor.macAddress}"></span>
 
                                                 </li>
                                             </ul>

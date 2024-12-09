@@ -1,6 +1,7 @@
 package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.Sensor;
+import be.kdg.enviroalert.domain.User;
 
 import java.util.List;
 
@@ -10,4 +11,5 @@ public interface SensorService {
     List<Sensor> getAllSensors();
     Sensor getSensorByMacAddress(String MacAddress);
     List<Sensor> getSensorsByStatus(String status);
+    List<Sensor> getSensorsByUser(User user);
 }
