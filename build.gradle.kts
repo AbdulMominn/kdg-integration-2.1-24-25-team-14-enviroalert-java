@@ -33,6 +33,12 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("org.webjars:webjars-locator-core:0.48")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2")
+}
+
+tasks.withType<Test> {
+
 }
 
 tasks.withType<Test> {

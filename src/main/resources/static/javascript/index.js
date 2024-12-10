@@ -25,6 +25,7 @@
                 ]);
             });
 
+
             const dataTable = google.visualization.arrayToDataTable(data);
             const options = {
                 title: 'Sensor Readings Line Graph',

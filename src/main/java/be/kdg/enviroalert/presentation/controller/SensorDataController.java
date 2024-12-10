@@ -2,6 +2,7 @@ package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.SensorData;
 import be.kdg.enviroalert.service.SensorDataService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,11 +11,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 @Controller
@@ -42,12 +42,21 @@ public class SensorDataController {
         return new ResponseEntity<>("Data received and saved successfully", HttpStatus.OK);
     }
 
-    @GetMapping("/view")
-    public String viewSensorData(Model model) {
-        List<SensorData> sensorDataList = sensorDataService.getAllSensorData();
+    @GetMapping("/view/{macAddress}")
+    public String viewSensorData(Model model, @PathVariable String macAddress) {
+        LOG.info("Fetching sensor data...");
+        List<SensorData> sensorDataList = sensorDataService.getSensorDataByMacAddress(macAddress);
+        LOG.info("Fetched {} entries from the database.", sensorDataList.size());
         List<Double> sensorDataStatistics = sensorDataService.processSensorData(sensorDataList);
         model.addAttribute("sensorDataList", sensorDataList);
         model.addAttribute("sensorDataStatistics", sensorDataStatistics);
         return "sensor-data";
     }
 }
+
+
+
+
+
+
+

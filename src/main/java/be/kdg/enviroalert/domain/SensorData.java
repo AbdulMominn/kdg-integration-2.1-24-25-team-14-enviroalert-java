@@ -24,11 +24,10 @@ public class SensorData {
     private LocalDateTime timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "mac_address", referencedColumnName = "mac_address")
+    @JoinColumn(name = "macAddress", referencedColumnName = "macAddress")
     private Sensor sensor;
 
-    public SensorData() {
-    }
+    public SensorData() {}
 
     public Long getId() {
         return sensor_data_id;
@@ -36,14 +35,6 @@ public class SensorData {
 
     public void setId(Long id) {
         this.sensor_data_id = id;
-    }
-
-    public String getIpAddress() {
-        return ipAddress;
-    }
-
-    public void setIpAddress(String ipAddress) {
-        this.ipAddress = ipAddress;
     }
 
     public double getCoLevel() {
@@ -86,6 +77,14 @@ public class SensorData {
         this.sensor = sensor;
     }
 
+    public String getIpAddress() {
+        return ipAddress;
+    }
+
+    public void setIpAddress(String ipAddress) {
+        this.ipAddress = ipAddress;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -96,7 +95,7 @@ public class SensorData {
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(sensor_data_id);
+        return Objects.hash(sensor_data_id);
     }
 
     @Override

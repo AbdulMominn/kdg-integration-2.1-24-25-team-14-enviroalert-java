@@ -7,11 +7,10 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Entity
-@Table(name="sensors")
+@Table(name = "sensors")
 public class Sensor {
 
     @Id
-    @Column(name = "mac_address")
     private String macAddress;
     private String name;
 
@@ -19,11 +18,11 @@ public class Sensor {
     private Status status;
 
     @ManyToOne
-    @JoinColumn(name="user_id",nullable = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @OneToMany(mappedBy = "sensor",cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SensorData> sensorDataList;
+    @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SensorData> sensorDataList = new ArrayList<>();
 
     public Sensor() {}
 
@@ -68,8 +67,13 @@ public class Sensor {
     }
 
     public void addSensorData(SensorData sensorData) {
-        if (sensorData == null) sensorDataList = new ArrayList<>();
         sensorDataList.add(sensorData);
+        sensorData.setSensor(this);
+    }
+
+    public void removeSensorData(SensorData sensorData) {
+        sensorDataList.remove(sensorData);
+        sensorData.setSensor(null);
     }
 
     @Override
@@ -82,13 +86,13 @@ public class Sensor {
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(macAddress);
+        return Objects.hash(macAddress);
     }
 
     @Override
     public String toString() {
         return "Sensor{" +
-                ", macAddress='" + macAddress + '\'' +
+                "macAddress='" + macAddress + '\'' +
                 ", name='" + name + '\'' +
                 ", status=" + status +
                 ", user=" + user +

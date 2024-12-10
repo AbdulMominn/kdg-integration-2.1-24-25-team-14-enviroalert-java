@@ -5,6 +5,7 @@ import be.kdg.enviroalert.domain.User;
 import java.util.List;
 import java.util.Optional;
 
+
 public interface UserService {
     User findByID(Long id);
     User findByName(String name);
