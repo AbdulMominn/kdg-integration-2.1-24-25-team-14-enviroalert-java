@@ -59,7 +59,7 @@ import be.kdg.enviroalert.service.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-public class SecurityConfig  {
+public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -70,16 +70,16 @@ public class SecurityConfig  {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/login", "/logout") // Disable CSRF for specific paths if needed
+                        .ignoringRequestMatchers("/login", "/logout", "/api/sensor-data/data") // Disable CSRF for specific paths if needed
                 )
                 .authorizeRequests(auth -> auth
-                .requestMatchers("/Signup", "/Login", "/Home", "/css/**","/contact","/Guide", "/team" , "/FAQ" ).permitAll()
-                .requestMatchers("/GasLeakReports").authenticated()
-        )
+                        .requestMatchers("/Signup", "/Login", "/Home", "/css/**", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
+                        .requestMatchers("/GasLeakReports").authenticated()
+                )
                 .formLogin(form -> form
                         .loginPage("/Login")
                         .loginProcessingUrl("/login")
-                        .defaultSuccessUrl("/Home",true)
+                        .defaultSuccessUrl("/Home", true)
                         .failureUrl("/Login?error")
                         .permitAll()
                 )
