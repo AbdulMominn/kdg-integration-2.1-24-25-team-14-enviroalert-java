@@ -23,6 +23,7 @@ public class SensorData {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
 
+
     @ManyToOne
     @JoinColumn(name = "macAddress", referencedColumnName = "macAddress")
     private Sensor sensor;
@@ -84,6 +85,8 @@ public class SensorData {
     public void setIpAddress(String ipAddress) {
         this.ipAddress = ipAddress;
     }
+
+
 
     @Override
     public boolean equals(Object o) {

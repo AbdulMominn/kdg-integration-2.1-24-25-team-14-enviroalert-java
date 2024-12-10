@@ -13,7 +13,7 @@ CREATE TABLE users
 
 CREATE TABLE sensors
 (
-    mac_address VARCHAR(255) PRIMARY KEY,
+    macAddress VARCHAR(255) PRIMARY KEY,
     name        VARCHAR(255),
     status      VARCHAR(255),
     user_id     INT NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE sensor_data
     lpg_level          REAL,
     smoke_level        REAL,
     timestamp          TIMESTAMP,
-    mac_address VARCHAR(255),
-    FOREIGN KEY (mac_address) REFERENCES sensors (mac_address) ON DELETE CASCADE
+    macAddress VARCHAR(255),
+    FOREIGN KEY (macAddress) REFERENCES sensors (macAddress) ON DELETE CASCADE
 );
 
