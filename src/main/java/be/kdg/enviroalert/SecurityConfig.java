@@ -79,6 +79,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/Login")
                         .loginProcessingUrl("/login")
+//                        .usernameParameter("email")
                         .defaultSuccessUrl("/Home", true)
                         .failureUrl("/Login?error")
                         .permitAll()

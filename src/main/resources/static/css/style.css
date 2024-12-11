@@ -951,6 +951,27 @@ h2{
 .GasLeakReportTEXT{
     height: 400px;
 }
-.GasleakChart{
-    height: 700px;
+
+.Graph_1{
+ overflow: hidden;
+ }
+
+.Graph_2, .Graph_3,.Graph_6,.Graph_7{
+    height: 400px;
+    width: 670px;
+    border-radius: 50px;
+    transition: transform 1s ease;
+    overflow: hidden;
+}
+
+.Graph_4,.Graph_5{
+    height: 400px;
+    width: 400px;
+    border-radius: 50px;
+    transition: transform 1s ease;
+    overflow: hidden;
+}
+
+.Graph_2:hover, .Graph_3:hover,.Graph_6:hover,.Graph_7:hover,.Graph_4:hover,.Graph_5:hover{
+    transform: scale(1.08);
 }

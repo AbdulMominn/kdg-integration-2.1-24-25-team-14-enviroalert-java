@@ -52,7 +52,7 @@ public class UserServiceImpl implements UserService {
 //        return userRepository.findByEmail(email);
 //    }
     @Override
-    public Optional<User> getUserByEmail(String email) {
+    public User getUserByEmail(String email) {
         return userRepository.findByEmail(email);
     }
 
