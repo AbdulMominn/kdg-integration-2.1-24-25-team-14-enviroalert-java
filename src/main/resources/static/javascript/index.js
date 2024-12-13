@@ -48,3 +48,13 @@
         chart.draw(dataTable, options);
 
     }
+
+
+    function SendDataToController(ul_element){
+        ul_element.preventDefault();
+        const macAddress = ul_element.getAttribute('data-mac-address');
+
+        if (macAddress){
+            window.location.href = "/GasLeakReport/${macAddress}"
+        }
+    }
