@@ -26,10 +26,10 @@ public class HomeController {
         return "guide";
     }
 
-//    @GetMapping("/Home")
-//    public String showHomePage() {
-//        return "MainPage";
-//    }
+    @GetMapping("/Home")
+    public String showHomePage() {
+        return "MainPage";
+    }
 
     @GetMapping("/team")
     public String showTeamPage() {
