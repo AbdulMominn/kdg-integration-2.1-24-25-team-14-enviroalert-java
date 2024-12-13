@@ -46,4 +46,10 @@ public class HomeController {
     }
 
 
+//    @GetMapping("/AddDevice")
+//    public String showAddDevicePage() {
+//        return "Add Device";
+//    }
+
+
 }

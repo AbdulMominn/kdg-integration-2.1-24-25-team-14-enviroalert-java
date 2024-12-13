@@ -74,7 +74,7 @@ public class SecurityConfig {
                 )
                 .authorizeRequests(auth -> auth
                         .requestMatchers("/Signup", "/Login", "/Home", "/css/**", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
-                        .requestMatchers("/GasLeakReports").authenticated()
+                        .requestMatchers("/GasLeakReports", "/AddDevice").authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/Login")

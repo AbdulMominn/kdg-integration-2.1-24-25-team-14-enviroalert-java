@@ -91,12 +91,12 @@ public class ArduinoController {
         this.userRepository = userRepository;
     }
 
-    @GetMapping("/Home")
+    @GetMapping("/AddDevice")
     public String newArduino(Model model, @AuthenticationPrincipal UserDetails userDetails) {
         String email = userDetails.getUsername();
         User user = userRepository.findByEmail(email);
         model.addAttribute("sensors", sensorService.getSensorsByUser(user));
-        return "MainPage";
+        return "Add Device";
     }
 
     @PostMapping("/addArduino")
@@ -121,6 +121,6 @@ public class ArduinoController {
         System.out.println("Added Arduino: " + arduinoName + " with MAC " + arduinoMacAddress);
         System.out.println("Current List: " + sensorService.getAllSensors());
 
-        return "redirect:/Home";
+        return "redirect:/AddDevice";
     }
 }

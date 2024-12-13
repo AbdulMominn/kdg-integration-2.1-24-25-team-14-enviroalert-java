@@ -10,15 +10,22 @@
 
 .wrapper{
     background-image: url('images/banner.png');
-    background-size: cover; /* Ensure it covers the entire area */
-    background-position: center ; /* Align the image properly */
-    background-attachment: fixed; /*Creates the parallax effect */
-    width: 100%;
+    background-size: cover;
+    background-position: center ;
+    background-attachment: fixed;
+    /*width: 100%;*/
     min-height: 100vh;
     /*border: 3px solid aqua;*/
-    flex-direction: column;
-    display: flex;
+    /*flex-direction: column;*/
+    /*display: flex;*/
 }
+.wrapper_addDevice{
+    background-image: url("images/product.jpg");
+    background-size: cover;
+    background-position: center;
+    /*background-attachment: fixed;*/
+}
+
 .wrapper_team{
     background-image: url('images/teamPhoto.jpg');
     background-size: cover; /* Ensure it covers the entire area */
