@@ -40,7 +40,7 @@ public class SensorDataServiceImpl implements SensorDataService {
     @Override
     public List<SensorData> getSensorDataByMacAddress(String macAddress) {
         List<SensorData> sensorData = sensorDataRepository.findAllBySensor_MacAddress(macAddress);
-        logger.info("Sensor Data List length: {}", sensorData.size());
+//        logger.debug("Sensor Data List: {}", sensorData);
         return sensorData;
     }
 

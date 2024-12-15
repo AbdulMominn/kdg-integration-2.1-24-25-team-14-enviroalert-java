@@ -9,6 +9,11 @@
 <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>-->
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chart.js'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/luxon@3.0.4/build/global/luxon.min.js'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.0'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chart.js'}"></script>
+
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
@@ -77,30 +82,26 @@
 
         </div>
     </div>
-
-
   <main class=" p-0">
 
   <section class="GasleakChart1 p-5">
-
         <div class=" Graph_1 rounded-5 shadow-lg border border-3 border-success">
-            <div id="chart_div" style="width: 100%; height: 500px;"></div>
+            <canvas id="todayLineChart" style="width: 100%; height: 500px;"></canvas>
         </div>
-
     </section>
 
   <section class="GasleakChart2 d-flex justify-content-between p-5">
 
       <div class="Graph_2 border border-3 shadow-lg border-success">
-          <div id="chart_div2" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div2" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class=" Graph_3 border border-3 shadow-lg border-success">
-          <div id="chart_div3" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div3" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class="Graph_4  border border-3 shadow-lg border-success">
-          <div id="chart_div4" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div4" style="width: 100%; height: 500px;"></canvas>
       </div>
 
   </section>
@@ -108,22 +109,23 @@
   <section class="GasleakChart3 d-flex justify-content-between p-5">
 
       <div class=" Graph_5 border border-3 shadow-lg border-warning">
-          <div id="chart_div5" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div5" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class="Graph_6  border border-3 shadow-lg border-warning">
-          <div id="chart_div6" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div6" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class="Graph_7  border border-3 shadow-lg border-warning ">
-          <div id="chart_div7" style="width: 100%; height: 500px;"></div>
+          <canvas id="chart_div7" style="width: 100%; height: 500px;"></canvas>
       </div>
 
   </section>
-
-
-
   </main>
+
+  <script th:inline="javascript">
+
+  </script>
 
 
   <!--FOOTER-->
@@ -157,6 +159,6 @@
             <p class="mb-0">&copy; 2024 EnviroAlert. All rights reserved.</p>
         </div>
     </footer>
-    
+
   </body>
 </html>

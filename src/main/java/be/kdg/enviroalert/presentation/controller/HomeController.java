@@ -16,10 +16,10 @@ public class HomeController {
         return "FAQ";
     }
 
-    @GetMapping("/GasLeakReports")
-    public String showReportsPage() {
-        return "gasLeakReports";
-    }
+//    @GetMapping("/GasLeakReports")
+//    public String showReportsPage() {
+//        return "gasLeakReports";
+//    }
 
     @GetMapping("/Guide")
     public String showGuidePage() {
