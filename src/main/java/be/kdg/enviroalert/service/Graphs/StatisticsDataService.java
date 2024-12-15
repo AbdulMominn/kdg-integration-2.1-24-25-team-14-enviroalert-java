@@ -9,7 +9,7 @@ public interface StatisticsDataService {
 
     Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate);
 
-    Map<String, List<Map<String, Object>>> groupDataForToday(String macAddress);
+    Map<String, Map<String, Double>> groupDataForToday(String macAddress);
 
     Map<String, List<Map<String, Object>>> groupDataForCurrentWeek(String macAddress);
 

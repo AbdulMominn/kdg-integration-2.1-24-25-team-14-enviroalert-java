@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.ui.Model;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class GasLeakReportController {
@@ -35,22 +37,47 @@ public class GasLeakReportController {
         logger.info("Fetching reports for MAC Address: {}", macAddress);
 
         try {
+            // Fetch sensor data by MAC Address
             List<SensorData> sensorData = sensorDataService.getSensorDataByMacAddress(macAddress);
-            Map<String, Object> coLevel = statisticsDataCoLevel.prepareData(macAddress);
-            Map<String, Object> lpgLevel = statisticsDataLpg.prepareData(macAddress);
-            Map<String, Object> smokeLevel = statisticsDataSmoke.prepareData(macAddress);
-//            model.addAttribute("sensorData", sensorData);
-//            model.addAttribute("coLevel", coLevel);
-//            model.addAttribute("lpgLevel", lpgLevel);
-//            model.addAttribute("smokeLevel", smokeLevel);
-//            logger.info("Successfully fetched data for MAC Address: {}", macAddress);
-//            logger.debug("CO Level Data: {}", coLevel);
-//            logger.debug("LPG Level Data: {}", lpgLevel);
-//            logger.debug("Smoke Level Data: {}", smokeLevel);
+
+            // Get today's CO data
+            Map<String, Map<String, Double>> coData = statisticsDataCoLevel.groupDataForToday(macAddress);
+            List<Map<String, Object>> todayCoData = coData.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("time", entry.getKey());
+                        dataPoint.put("coLevel", entry.getValue().get("coLevel"));
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("todayCoData", todayCoData);
+
+            Map<String, Map<String, Double>> lpgData = statisticsDataLpg.groupDataForToday(macAddress);
+            List<Map<String, Object>> todayLpgData = lpgData.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("time", entry.getKey());
+                        dataPoint.put("lpgLevel", entry.getValue().get("lpgLevel"));
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("todayLpgData", todayLpgData);
+
+            Map<String, Map<String, Double>> smokeData = statisticsDataSmoke.groupDataForToday(macAddress);
+            List<Map<String, Object>> todaySmokeData = smokeData.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("time", entry.getKey());
+                        dataPoint.put("smokeLevel", entry.getValue().get("smokeLevel"));
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("todaySmokeData", todaySmokeData);
+
         } catch (Exception e) {
             logger.error("Error fetching data for MAC Address: {}", macAddress, e);
         }
-        return "gasLeakReports";
+
+        return "gasLeakReports";  // Thymeleaf template for the reports page
     }
 }
-

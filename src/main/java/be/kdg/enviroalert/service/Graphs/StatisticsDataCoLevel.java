@@ -28,7 +28,7 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
     @Override
     public Map<String, Object> prepareData(String macAddress) {
         logger.debug("Preparing data for MAC address: {}", macAddress);
-        Map<String, List<Map<String, Object>>> todayCoData = groupDataForToday(macAddress);
+        Map<String, Map<String, Double>> todayCoData = groupDataForToday(macAddress);
         Map<String, List<Map<String, Object>>> currentWeekCOData = groupDataForCurrentWeek(macAddress);
         Map<String, List<Map<String, Object>>> previousWeekCoData = groupDataForPreviousWeek(macAddress);
         Map<String, Double> weekAvgCOData = calculateWeeklyAverages(macAddress);
@@ -77,14 +77,28 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
     }
 
     @Override
-    public Map<String, List<Map<String, Object>>> groupDataForToday(String macAddress) {
+    public Map<String, Map<String, Double>> groupDataForToday(String macAddress) {
         LocalDate today = LocalDate.now();
         logger.debug("Grouping data for today ({}), for MAC address: {}", today, macAddress);
-        Map<String, List<Map<String, Object>>> groupedData = groupDataForPeriod(macAddress, today, today);
-        logger.debug("Filtered CO data for today: {}", groupedData);
+        Map<String, List<SensorData>> results = sensorDataService.getSensorDataByMacAddress(macAddress).stream()
+                .filter(sensorData -> sensorData.getTimestamp().toLocalDate().equals(today))
+                .collect(Collectors.groupingBy(sensorData -> sensorData.getTimestamp().toLocalTime().toString()));
+        Map<String, Map<String, Double>> groupedData = results.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> {
+                            Map<String, Double> coLevelMap = new HashMap<>();
+                            entry.getValue().forEach(sensorData -> {
+                                coLevelMap.put("coLevel", sensorData.getCoLevel());
+                            });
+                            return coLevelMap;
+                        }
+                ));
 
+        logger.debug("Filtered CO data for today: {}", groupedData);
         return groupedData;
     }
+
 
 
     @Override

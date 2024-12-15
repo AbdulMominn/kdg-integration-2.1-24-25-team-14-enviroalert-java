@@ -25,7 +25,7 @@ public class StatisticsDataSmoke implements StatisticsDataService {
     @Override
     public Map<String, Object> prepareData(String macAddress) {
         logger.debug("Preparing smoke data for MAC address: {}", macAddress);
-        Map<String, List<Map<String, Object>>> todaySmokeData = groupDataForToday(macAddress);
+        Map<String, Map<String, Double>> todaySmokeData = groupDataForToday(macAddress);
         Map<String, List<Map<String, Object>>> currentWeekSmokeData = groupDataForCurrentWeek(macAddress);
         Map<String, List<Map<String, Object>>> previousWeekSmokeData = groupDataForPreviousWeek(macAddress);
         Map<String, Double> weekAvgSmokeData = calculateWeeklyAverages(macAddress);
@@ -74,11 +74,30 @@ public class StatisticsDataSmoke implements StatisticsDataService {
     }
 
     @Override
-    public Map<String, List<Map<String, Object>>> groupDataForToday(String macAddress) {
+    public Map<String, Map<String, Double>> groupDataForToday(String macAddress) {
         LocalDate today = LocalDate.now();
-        logger.debug("Grouping smoke data for today ({}), for MAC address: {}", today, macAddress);
-        Map<String, List<Map<String, Object>>> groupedData = groupDataForPeriod(macAddress, today, today);
-        logger.debug("Filtered smoke data for today: {}", groupedData);
+        logger.debug("Grouping data for today ({}), for MAC address: {}", today, macAddress);
+
+        // Group data by date and filter CO levels by time
+        Map<String, List<SensorData>> results = sensorDataService.getSensorDataByMacAddress(macAddress).stream()
+                .filter(sensorData -> sensorData.getTimestamp().toLocalDate().equals(today))
+                .collect(Collectors.groupingBy(sensorData -> sensorData.getTimestamp().toLocalTime().toString()));
+
+        // Create a new map to store the result, where each timestamp maps to its CO level
+        Map<String, Map<String, Double>> groupedData = results.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,  // Timestamp (time of the day)
+                        entry -> {
+                            // For each timestamp, map to a Map with "coLevel" key and its corresponding value
+                            Map<String, Double> LevelMap = new HashMap<>();
+                            entry.getValue().forEach(sensorData -> {
+                                LevelMap.put("smokeLevel", sensorData.getSmokeLevel());
+                            });
+                            return LevelMap;
+                        }
+                ));
+
+        logger.debug("Filtered Smoke data for today: {}", groupedData);
         return groupedData;
     }
 

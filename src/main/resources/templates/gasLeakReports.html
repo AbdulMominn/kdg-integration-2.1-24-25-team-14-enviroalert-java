@@ -123,11 +123,134 @@
   </section>
   </main>
 
-  <script th:inline="javascript">
+<!--  <script th:inline="javascript">-->
+<!--      // Correctly injecting Thymeleaf data into JavaScript-->
+<!--      var todayCoData = /*[[${todayCoData}]]*/ [];-->
 
+<!--      // Debugging the data in the browser console-->
+<!--      console.log(todayCoData);-->
+
+<!--      const labels = todayCoData.map(function(dataPoint) { return dataPoint.time; });-->
+<!--      const data = todayCoData.map(function(dataPoint) { return dataPoint.coLevel; });-->
+
+<!--      const ctx = document.getElementById('todayLineChart').getContext('2d');-->
+
+<!--      if (todayCoData.length > 0) {-->
+<!--          const coLevelChart = new Chart(ctx, {-->
+<!--              type: 'line',-->
+<!--              data: {-->
+<!--                  labels: labels,-->
+<!--                  datasets: [{-->
+<!--                      label: 'CO Levels',-->
+<!--                      data: data,-->
+<!--                      borderColor: 'rgba(75, 192, 192, 1)',-->
+<!--                      backgroundColor: 'rgba(75, 192, 192, 0.2)',-->
+<!--                      tension: 0.4-->
+<!--                  }]-->
+<!--              },-->
+<!--              options: {-->
+<!--                  responsive: true,-->
+<!--                  scales: {-->
+<!--                      x: {-->
+<!--                          title: {-->
+<!--                              display: true,-->
+<!--                              text: 'Time'-->
+<!--                          }-->
+<!--                      },-->
+<!--                      y: {-->
+<!--                          title: {-->
+<!--                              display: true,-->
+<!--                              text: 'CO Level'-->
+<!--                          },-->
+<!--                          beginAtZero: true-->
+<!--                      }-->
+<!--                  }-->
+<!--              }-->
+<!--          });-->
+<!--      } else {-->
+<!--          console.error("No data available for the chart.");-->
+<!--      }-->
+<!--  </script>-->
+
+  <script th:inline="javascript">
+      // Injecting Thymeleaf data into JavaScript
+      var todayCoData = /*[[${todayCoData}]]*/ [];
+      var todayLpgData = /*[[${todayLpgData}]]*/ [];
+      var todaySmokeData = /*[[${todaySmokeData}]]*/ [];
+
+      // Debugging the data in the browser console
+      console.log(todayCoData);
+      console.log(todayLpgData);
+      console.log(todaySmokeData);
+
+      // Extracting labels (time) and values for all datasets
+      const labels = todayCoData.map(dataPoint => dataPoint.time); // Assuming all datasets share the same time points
+      const coData = todayCoData.map(dataPoint => dataPoint.coLevel);
+      const lpgData = todayLpgData.map(dataPoint => dataPoint.lpgLevel);
+      const smokeData = todaySmokeData.map(dataPoint => dataPoint.smokeLevel);
+
+      // Creating a single chart with multiple datasets
+      const ctx = document.getElementById('todayLineChart').getContext('2d');
+      const gasLevelsChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+              labels: labels, // Shared x-axis (time)
+              datasets: [
+                  {
+                      label: 'CO Levels',
+                      data: coData,
+                      borderColor: 'rgba(75, 192, 192, 1)',
+                      backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                      tension: 0.4
+                  },
+                  {
+                      label: 'LPG Levels',
+                      data: lpgData,
+                      borderColor: 'rgb(57,14,168)',
+                      backgroundColor: 'rgb(22,4,69)',
+                      tension: 0.4
+                  },
+                  {
+                      label: 'Smoke Levels',
+                      data: smokeData,
+                      borderColor: 'rgb(221,4,4)',
+                      backgroundColor: 'rgb(25,7,71)',
+                      tension: 0.4
+                  }
+              ]
+          },
+          options: {
+              responsive: true,
+              scales: {
+                  x: {
+                      title: {
+                          display: true,
+                          text: 'Time'
+                      }
+                  },
+                  y: {
+                      title: {
+                          display: true,
+                          text: 'Levels'
+                      },
+                      beginAtZero: true
+                  }
+              },
+              plugins: {
+                  legend: {
+                      display: true,
+                      position: 'top'
+                  },
+                  tooltip: {
+                      enabled: true
+                  }
+              }
+          }
+      });
   </script>
 
 
+  </body>
   <!--FOOTER-->
     <footer class="footer text-white pt-5 opacity-100 ">
         <div class="container">
