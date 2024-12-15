@@ -239,7 +239,8 @@
         );
     }
 
-    function CreatGaugeChart(){
+    function CreatGaugeCharts(){
+
     }
     // Load the chart data
     loadChartData();
