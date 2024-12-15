@@ -74,6 +74,42 @@ public class GasLeakReportController {
                     .collect(Collectors.toList());
             model.addAttribute("todaySmokeData", todaySmokeData);
 
+
+            Map<String, Double> weeklyCoAverages = statisticsDataCoLevel.calculateWeeklyAverages(macAddress);
+            List<Map<String, Object>> weeklyCoAverageList = weeklyCoAverages.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("week", entry.getKey());
+                        dataPoint.put("averageCoLevel", entry.getValue());
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("weeklyCoAverageList", weeklyCoAverageList);
+
+            Map<String, Double> weeklyLpgAverages = statisticsDataLpg.calculateWeeklyAverages(macAddress);
+            List<Map<String, Object>> weeklyLpgAverageList = weeklyLpgAverages.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("week", entry.getKey());
+                        dataPoint.put("averageLpgLevel", entry.getValue());
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("weeklyLpgAverageList", weeklyLpgAverageList);
+
+            Map<String, Double> weeklySmokeAverages = statisticsDataSmoke.calculateWeeklyAverages(macAddress);
+            List<Map<String, Object>> weeklySmokeAverageList = weeklySmokeAverages.entrySet().stream()
+                    .map(entry -> {
+                        Map<String, Object> dataPoint = new HashMap<>();
+                        dataPoint.put("week", entry.getKey());
+                        dataPoint.put("averageSmokeLevel", entry.getValue());
+                        return dataPoint;
+                    })
+                    .collect(Collectors.toList());
+            model.addAttribute("weeklySmokeAverageList", weeklySmokeAverageList);
+
+
+
         } catch (Exception e) {
             logger.error("Error fetching data for MAC Address: {}", macAddress, e);
         }

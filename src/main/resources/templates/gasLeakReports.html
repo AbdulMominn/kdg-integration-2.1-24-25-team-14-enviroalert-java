@@ -109,11 +109,11 @@
   <section class="GasleakChart3 d-flex justify-content-between p-5">
 
       <div class=" Graph_5 border border-3 shadow-lg border-warning">
-          <canvas id="chart_div5" style="width: 100%; height: 500px;"></canvas>
+          <canvas id="id" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class="Graph_6  border border-3 shadow-lg border-warning">
-          <canvas id="chart_div6" style="width: 100%; height: 500px;"></canvas>
+          <canvas id="weeklyAverage" style="width: 100%; height: 500px;"></canvas>
       </div>
 
       <div class="Graph_7  border border-3 shadow-lg border-warning ">
@@ -123,78 +123,26 @@
   </section>
   </main>
 
-<!--  <script th:inline="javascript">-->
-<!--      // Correctly injecting Thymeleaf data into JavaScript-->
-<!--      var todayCoData = /*[[${todayCoData}]]*/ [];-->
-
-<!--      // Debugging the data in the browser console-->
-<!--      console.log(todayCoData);-->
-
-<!--      const labels = todayCoData.map(function(dataPoint) { return dataPoint.time; });-->
-<!--      const data = todayCoData.map(function(dataPoint) { return dataPoint.coLevel; });-->
-
-<!--      const ctx = document.getElementById('todayLineChart').getContext('2d');-->
-
-<!--      if (todayCoData.length > 0) {-->
-<!--          const coLevelChart = new Chart(ctx, {-->
-<!--              type: 'line',-->
-<!--              data: {-->
-<!--                  labels: labels,-->
-<!--                  datasets: [{-->
-<!--                      label: 'CO Levels',-->
-<!--                      data: data,-->
-<!--                      borderColor: 'rgba(75, 192, 192, 1)',-->
-<!--                      backgroundColor: 'rgba(75, 192, 192, 0.2)',-->
-<!--                      tension: 0.4-->
-<!--                  }]-->
-<!--              },-->
-<!--              options: {-->
-<!--                  responsive: true,-->
-<!--                  scales: {-->
-<!--                      x: {-->
-<!--                          title: {-->
-<!--                              display: true,-->
-<!--                              text: 'Time'-->
-<!--                          }-->
-<!--                      },-->
-<!--                      y: {-->
-<!--                          title: {-->
-<!--                              display: true,-->
-<!--                              text: 'CO Level'-->
-<!--                          },-->
-<!--                          beginAtZero: true-->
-<!--                      }-->
-<!--                  }-->
-<!--              }-->
-<!--          });-->
-<!--      } else {-->
-<!--          console.error("No data available for the chart.");-->
-<!--      }-->
-<!--  </script>-->
-
   <script th:inline="javascript">
-      // Injecting Thymeleaf data into JavaScript
       var todayCoData = /*[[${todayCoData}]]*/ [];
       var todayLpgData = /*[[${todayLpgData}]]*/ [];
       var todaySmokeData = /*[[${todaySmokeData}]]*/ [];
 
-      // Debugging the data in the browser console
       console.log(todayCoData);
       console.log(todayLpgData);
       console.log(todaySmokeData);
 
-      // Extracting labels (time) and values for all datasets
-      const labels = todayCoData.map(dataPoint => dataPoint.time); // Assuming all datasets share the same time points
+
+      const labels = todayCoData.map(dataPoint => dataPoint.time);
       const coData = todayCoData.map(dataPoint => dataPoint.coLevel);
       const lpgData = todayLpgData.map(dataPoint => dataPoint.lpgLevel);
       const smokeData = todaySmokeData.map(dataPoint => dataPoint.smokeLevel);
 
-      // Creating a single chart with multiple datasets
       const ctx = document.getElementById('todayLineChart').getContext('2d');
       const gasLevelsChart = new Chart(ctx, {
           type: 'line',
           data: {
-              labels: labels, // Shared x-axis (time)
+              labels: labels,
               datasets: [
                   {
                       label: 'CO Levels',
@@ -248,6 +196,67 @@
           }
       });
   </script>
+
+  <script th:inline="javascript">
+      // Weekly data from Thymeleaf model
+      const weeklyCoData = /*[[${weeklyCoAverageList}]]*/ [];
+      const weeklyLpgData = /*[[${weeklyLpgAverageList}]]*/ [];
+      const weeklySmokeData = /*[[${weeklySmokeAverageList}]]*/ [];
+      console.log(weeklyCoData, weeklyLpgData, weeklySmokeData);
+
+      // Prepare data for Chart.js
+      const weeks = weeklyCoData.map(item => item.week); // Extract weeks
+      const coLevels = weeklyCoData.map(item => item.averageCoLevel); // Extract average CO levels
+      const lpgLevels = weeklyLpgData.map(item => item.averageLpgLevel); // Extract average LPG levels
+      const smokeLevels = weeklySmokeData.map(item => item.averageSmokeLevel); // Extract average Smoke levels
+
+      // Create a bar chart for weekly averages (CO, LPG, Smoke)
+      const context = document.getElementById("weeklyAverage").getContext("2d");
+      new Chart(context, {
+          type: "bar",
+          data: {
+              labels: weeks, // Use 'weeks' as labels
+              datasets: [
+                  {
+                      label: "CO Weekly Average (ppm)",
+                      data: coLevels, // Use 'coLevels' as data
+                      backgroundColor: "rgba(255, 159, 64, 0.6)", // Orange for CO
+                      borderColor: "rgba(255, 159, 64, 1)",
+                      borderWidth: 1
+                  },
+                  {
+                      label: "LPG Weekly Average (ppm)",
+                      data: lpgLevels, // Use 'lpgLevels' as data
+                      backgroundColor: "rgba(54, 162, 235, 0.6)", // Blue for LPG
+                      borderColor: "rgba(54, 162, 235, 1)",
+                      borderWidth: 1
+                  },
+                  {
+                      label: "Smoke Weekly Average (ppm)",
+                      data: smokeLevels, // Use 'smokeLevels' as data
+                      backgroundColor: "rgba(221, 4, 4, 0.6)", // Red for Smoke
+                      borderColor: "rgba(232, 17, 131, 1)",
+                      borderWidth: 1
+                  }
+              ]
+          },
+          options: {
+              responsive: true,
+              plugins: {
+                  legend: { position: "top" },
+                  title: { display: true, text: "Weekly Averages: CO, LPG, and Smoke" },
+                  tooltip: { enabled: true }
+              },
+              scales: {
+                  y: {
+                      beginAtZero: true, // Ensure Y-axis starts at zero
+                      title: { display: true, text: "ppm" } // Optional: label for Y-axis
+                  }
+              }
+          }
+      });
+  </script>
+
 
 
   </body>
