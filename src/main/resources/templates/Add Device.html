@@ -54,6 +54,16 @@
                             </li>
                         </ul>
                     </div>
+                    <ul>
+                        <li class="nav-item"   th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button class="btn btn-light" type="submit">Logout</button>
+                            </form>
+                        </li>
+                        <li th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+                            <a href="/Login" class="btn btn-light">Login</a>
+                        </li>
+                    </ul>
                 </div>
             </div>
 
