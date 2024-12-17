@@ -75,9 +75,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class ArduinoController {
@@ -96,6 +94,7 @@ public class ArduinoController {
         String email = userDetails.getUsername();
         User user = userRepository.findByEmail(email);
         model.addAttribute("sensors", sensorService.getSensorsByUser(user));
+        model.addAttribute("sensor", sensorService.getSensorsByUser(user).getFirst());
         return "Add Device";
     }
 
@@ -109,7 +108,6 @@ public class ArduinoController {
         String email = userDetails.getUsername();
         User user = userRepository.findByEmail(email);
 
-        // Create and save a new Sensor
         Sensor sensor = new Sensor();
         sensor.setName(arduinoName);
         sensor.setMacAddress(arduinoMacAddress);
@@ -123,4 +121,26 @@ public class ArduinoController {
 
         return "redirect:/AddDevice";
     }
+
+    @PostMapping("/deleteSensor")
+    public String deleteSensor(@RequestParam("macAddress") String macAddress) {
+        sensorService.deleteSensorByMacAddress(macAddress);
+        System.out.println("Deleted sensor with MAC Address: " + macAddress);
+        return "redirect:/AddDevice";
+    }
+
+
+    @PostMapping("/editSensor")
+    public String editSensor(@RequestParam("OriginalMacAddress") String originalMacAddress,
+                             @RequestParam("name") String name,
+                             @RequestParam("newMacAddress") String newMacAddress) {
+        Sensor sensor = sensorService.getSensorByMacAddress(originalMacAddress);
+        if (sensor != null) {
+            sensor.setName(name);
+            sensor.setMacAddress(newMacAddress);
+            sensorService.updateSensor(sensor);
+        }
+        return "redirect:/AddDevice";
+    }
+
 }

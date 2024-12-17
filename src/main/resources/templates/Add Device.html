@@ -13,6 +13,9 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
+    <script src="/javascript/index.js"></script>
+
+    <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
@@ -102,7 +105,7 @@
 
                 <!-- Hidden Form Modal -->
                 <div class="modal fade" id="hiddenFormModal" tabindex="-1" aria-labelledby="hiddenFormLabel" aria-hidden="true">
-                    <div class="modal-dialog">
+                    <div class="modal-dialog modal-lg">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h3 class="modal-title text-black" id="hiddenFormLabel">Arduino Form</h3>
@@ -125,35 +128,63 @@
                                 <hr>
                                 <div class="mb-3">
                                     <h4 class="text-black">Arduino Owned</h4>
-                                    <ul class="p-0">
-                                        <li class="text-black" th:each="sensor : ${sensors}"> <a th:href="@{'/GasLeakReports/'+${sensor.macAddress}}">
-                                            <strong class="text-black">Name:</strong> <span class="text-black" th:text="${sensor.name}"></span>
-                                            <br>
-                                            <strong class="text-black">MAC Address:</strong> <span class="text-black" th:text="${sensor.macAddress}"></span>
-                                        </a>
+                                    <table class="table">
+                                        <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>MAC Address</th>
+                                            <th></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr  th:each="sensor : ${sensors}">
+                                            <td th:text="${sensor.name}"></td>
+                                            <td th:text="${sensor.macAddress}"></td>
+                                            <td>
+                                                <a th:href="@{'/GasLeakReports/'+${sensor.macAddress}}"> <button type="button" class="btn btn-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="View Reports"><i class="bi-file-earmark-bar-graph-fill"></i></button> </a>
+                                                <button type="button" class="btn btn-success edit-sensor-btn" data-bs-toggle="modal" data-bs-target="#editSensorModal" th:attr="data-name=${sensor.name},data-macAddress=${sensor.macAddress}"><i class="bi-pencil-square"></i></button>
+                                                <form th:action="@{/deleteSensor}" method="post" style="display:inline;">
+                                                    <input type="hidden" name="macAddress" th:value="${sensor.macAddress}" />
+                                                    <button type="submit" class="btn btn-danger" data-bs-toggle="tooltip" data-bs-title="Delete Sensor">
+                                                        <i class="bi-trash3-fill"></i>
+                                                    </button>
+                                                </form>
 
-                                        </li>
-                                    </ul>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
-                                <!--                                        <div class="mb-3">-->
-                                <!--                                            <h4 class="text-black">Arduino Owned</h4>-->
-                                <!--                                            &lt;!&ndash; Table to display the Arduino list &ndash;&gt;-->
-                                <!--                                            <table class="table">-->
-                                <!--                                                <thead>-->
-                                <!--                                                <tr>-->
-                                <!--                                                    <th>Name</th>-->
-                                <!--                                                    <th>MAC Address</th>-->
-                                <!--                                                </tr>-->
-                                <!--                                                </thead>-->
-                                <!--                                                <tbody>-->
-                                <!--                                                &lt;!&ndash; Iterate through each arduino and display it in a table row &ndash;&gt;-->
-                                <!--                                                <tr th:each="arduino : ${arduinos}">-->
-                                <!--                                                    <td th:text="${arduino.name}"></td>-->
-                                <!--                                                    <td th:text="${arduino.macAddress}"></td>-->
-                                <!--                                                </tr>-->
-                                <!--                                                </tbody>-->
-                                <!--                                            </table>-->
-                                <!--                                        </div>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="modal fade" id="editSensorModal" tabindex="-1" aria-labelledby="editSensorModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3 class="modal-title text-black" id="editSensorModalLabel">Edit Sensor</h3>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form th:action="@{/editSensor}" method="post">
+                                    <input type="hidden" name="OriginalMacAddress" th:value="${sensor.macAddress}" />
+                                    <div class="mb-3">
+                                        <label for="editSensorName" class="form-label text-black">Sensor Name</label>
+                                        <input type="text" class="form-control" id="editSensorName" name="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="editSensorMac" class="form-label text-black">MAC Address</label>
+                                        <input type="text" class="form-control" id="editSensorMac" name="newMacAddress" required>
+                                        <div class="form-text"><strong class="text-black">Important: </strong>Every device has a unique MacAddress Assigned to it so you can't change the MacAddress over here.
+                                            <br> Write this device's <strong class="text-black">Original MacAddress.</strong></div>
+                                        <strong class="text-danger">If you add a different MacAddress it is going to create a new sensor for you instead of replacing it.</strong>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success">Save Changes</button>
+                                </form>
                             </div>
                         </div>
                     </div>
