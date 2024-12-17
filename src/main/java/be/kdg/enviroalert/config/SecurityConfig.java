@@ -1,15 +1,14 @@
 package be.kdg.enviroalert.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import be.kdg.enviroalert.service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
-import be.kdg.enviroalert.service.CustomUserDetailsService;
 
 /**
  * Security configuration for the application.
@@ -36,25 +35,53 @@ public class SecurityConfig {
     }
 
     /**
-     * Configures HTTP security settings, including access control and form login.
+     * Configures the AuthenticationManager to use CustomUserDetailsService
+     * and the PasswordEncoder bean.
      *
-     * @param http the HttpSecurity object to configure.
-     * @return SecurityFilterChain for Spring Security.
-     * @throws Exception in case of configuration errors.
+     * @param http The HttpSecurity to configure authentication.
+     * @return AuthenticationManager bean for Spring Security.
+     * @throws Exception In case of configuration issues.
+     */
+    @Bean
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        AuthenticationManagerBuilder authBuilder =
+                http.getSharedObject(AuthenticationManagerBuilder.class);
+        authBuilder
+                .userDetailsService(userDetailsService)
+                .passwordEncoder(passwordEncoder());
+        return authBuilder.build();
+    }
+
+    /**
+     * Configures HTTP security, including access control for static resources, form-based login,
+     * logout, and CSRF handling. Permits anonymous access to defined static paths, while protecting
+     * others requiring authentication and specific roles.
+     *
+     * @param http The HttpSecurity instance to configure.
+     * @return The configured SecurityFilterChain.
+     * @throws Exception If a security configuration error occurs.
      */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Disable CSRF for simplicity
-                .authorizeRequests(auth -> auth
-                        .requestMatchers("/", "/Signup", "/Login", "/Home", "/css/**", "/contact",
-                                "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll() // Public pages
-                        .requestMatchers("/GasLeakReports/**", "/AddDevice").authenticated() // Requires login
-                        .requestMatchers("/admin/**").hasRole("ADMIN") // Requires ADMIN role
-                        .anyRequest().authenticated() // Catch-all for any other secured endpoints
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/login", "/logout", "/api/sensor-data/data"))
+                .authorizeHttpRequests(auth -> auth
+                        // Allow static resources and webjars without authentication
+                        .requestMatchers("/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
+
+                        // Other public endpoints
+                        .requestMatchers("/Signup", "/Login", "/Home", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
+
+                        // Protected endpoints
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/GasLeakReports/**", "/AddDevice").authenticated()
+
+                        // All other requests require authentication
+                        .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/Login")
+                        .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/Home", true)
                         .failureUrl("/Login?error")
                         .permitAll()
@@ -66,17 +93,5 @@ public class SecurityConfig {
                 );
 
         return http.build();
-    }
-
-    /**
-     * Configures authentication manager to use CustomUserDetailsService for user authentication.
-     *
-     * @param auth AuthenticationManagerBuilder for configuring user details.
-     * @throws Exception if configuration fails.
-     */
-    @Autowired
-    public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(userDetailsService)
-                .passwordEncoder(passwordEncoder());
     }
 }
