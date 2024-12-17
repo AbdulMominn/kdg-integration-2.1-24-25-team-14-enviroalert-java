@@ -64,7 +64,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/login", "/logout", "/api/sensor-data/data"))
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/addArduino", "/login", "/logout", "/api/sensor-data/data"))
                 .authorizeHttpRequests(auth -> auth
                         // Allow static resources and webjars without authentication
                         .requestMatchers("/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
@@ -74,10 +74,7 @@ public class SecurityConfig {
 
                         // Protected endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/GasLeakReports/**", "/AddDevice").authenticated()
-
-                        // All other requests require authentication
-                        .anyRequest().authenticated()
+                        .requestMatchers("/GasLeakReports/**", "/AddDevice", "/addArduino").authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/Login")
