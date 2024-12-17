@@ -3,7 +3,6 @@ package be.kdg.enviroalert.presentation.controller;
 import be.kdg.enviroalert.domain.Gender;
 import be.kdg.enviroalert.domain.Role;
 import be.kdg.enviroalert.domain.User;
-import be.kdg.enviroalert.repository.UserRepository;
 import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
