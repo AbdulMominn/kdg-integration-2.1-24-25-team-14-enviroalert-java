@@ -3,6 +3,8 @@ package be.kdg.enviroalert.service;
 import be.kdg.enviroalert.domain.User;
 import be.kdg.enviroalert.domain.Role;
 import be.kdg.enviroalert.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,8 @@ import jakarta.annotation.PostConstruct;
  */
 @Component
 public class AdminUserInitializer {
+
+    private static final Logger logger = LoggerFactory.getLogger(AdminUserInitializer.class);
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -42,9 +46,9 @@ public class AdminUserInitializer {
             admin.setRole(Role.ADMIN);
 
             userRepository.save(admin);
-            System.out.println("Admin user initialized: Email='admin@example.com', Password='admin123'");
+            logger.debug("Admin user initialized: Email='admin@enviro-alert.com', Password='admin123'");
         } else {
-            System.out.println("Admin user already exists. No changes made.");
+            logger.debug("Admin user already exists. No changes made.");
         }
     }
 }
