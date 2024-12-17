@@ -28,7 +28,7 @@ public class HomeController {
 
     @GetMapping("/Home")
     public String showHomePage() {
-        return "MainPage";
+        return "index";
     }
 
     @GetMapping("/team")
