@@ -1,6 +1,5 @@
 package be.kdg.enviroalert.presentation.controller;
 
-import be.kdg.enviroalert.domain.SensorData;
 import be.kdg.enviroalert.service.Graphs.*;
 import be.kdg.enviroalert.service.SensorDataService;
 import org.slf4j.Logger;
@@ -18,8 +17,7 @@ import java.util.stream.Collectors;
 @Controller
 public class GasLeakReportController {
 
-    private static final Logger logger = LoggerFactory.getLogger(GasLeakReportController.class); // Logger instance
-
+    private static final Logger logger = LoggerFactory.getLogger(GasLeakReportController.class);
     private final SensorDataService sensorDataService;
     private final StatisticsDataCoLevel statisticsDataCoLevel;
     private final StatisticsDataLpg statisticsDataLpg;
@@ -37,83 +35,39 @@ public class GasLeakReportController {
         logger.info("Fetching reports for MAC Address: {}", macAddress);
 
         try {
-            // Fetch sensor data by MAC Address
-            List<SensorData> sensorData = sensorDataService.getSensorDataByMacAddress(macAddress);
-
-            // Get today's CO data
-            Map<String, Map<String, Double>> coData = statisticsDataCoLevel.groupDataForToday(macAddress);
-            List<Map<String, Object>> todayCoData = coData.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("time", entry.getKey());
-                        dataPoint.put("coLevel", entry.getValue().get("coLevel"));
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
+            List<Map<String, Object>> todayCoData = statisticsDataCoLevel.groupDataForToday(macAddress);
             model.addAttribute("todayCoData", todayCoData);
-
-            Map<String, Map<String, Double>> lpgData = statisticsDataLpg.groupDataForToday(macAddress);
-            List<Map<String, Object>> todayLpgData = lpgData.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("time", entry.getKey());
-                        dataPoint.put("lpgLevel", entry.getValue().get("lpgLevel"));
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
+            List<Map<String, Object>> todayLpgData = statisticsDataLpg.groupDataForToday(macAddress);
             model.addAttribute("todayLpgData", todayLpgData);
-
-            Map<String, Map<String, Double>> smokeData = statisticsDataSmoke.groupDataForToday(macAddress);
-            List<Map<String, Object>> todaySmokeData = smokeData.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("time", entry.getKey());
-                        dataPoint.put("smokeLevel", entry.getValue().get("smokeLevel"));
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
+            List<Map<String, Object>> todaySmokeData = statisticsDataSmoke.groupDataForToday(macAddress);
             model.addAttribute("todaySmokeData", todaySmokeData);
-
-
-            Map<String, Double> weeklyCoAverages = statisticsDataCoLevel.calculateWeeklyAverages(macAddress);
-            List<Map<String, Object>> weeklyCoAverageList = weeklyCoAverages.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("week", entry.getKey());
-                        dataPoint.put("averageCoLevel", entry.getValue());
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
-            model.addAttribute("weeklyCoAverageList", weeklyCoAverageList);
-
-            Map<String, Double> weeklyLpgAverages = statisticsDataLpg.calculateWeeklyAverages(macAddress);
-            List<Map<String, Object>> weeklyLpgAverageList = weeklyLpgAverages.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("week", entry.getKey());
-                        dataPoint.put("averageLpgLevel", entry.getValue());
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
-            model.addAttribute("weeklyLpgAverageList", weeklyLpgAverageList);
-
-            Map<String, Double> weeklySmokeAverages = statisticsDataSmoke.calculateWeeklyAverages(macAddress);
-            List<Map<String, Object>> weeklySmokeAverageList = weeklySmokeAverages.entrySet().stream()
-                    .map(entry -> {
-                        Map<String, Object> dataPoint = new HashMap<>();
-                        dataPoint.put("week", entry.getKey());
-                        dataPoint.put("averageSmokeLevel", entry.getValue());
-                        return dataPoint;
-                    })
-                    .collect(Collectors.toList());
-            model.addAttribute("weeklySmokeAverageList", weeklySmokeAverageList);
-
-
-
+            List<Map<String, Object>> weeklyCoAverages = statisticsDataCoLevel.calculateWeeklyAverages(macAddress);
+            List<Map<String, Object>> weeklyLpgAverages = statisticsDataLpg.calculateWeeklyAverages(macAddress);
+            List<Map<String, Object>> weeklySmokeAverages = statisticsDataSmoke.calculateWeeklyAverages(macAddress);
+            model.addAttribute("weeklyCoAverageList", weeklyCoAverages);
+            model.addAttribute("weeklyLpgAverageList", weeklyLpgAverages);
+            model.addAttribute("weeklySmokeAverageList", weeklySmokeAverages);
+            List<Map<String, Object>> dailyAverageCoList = statisticsDataCoLevel.calculateDailyAverages(macAddress);
+            model.addAttribute("dailyAverageCoList", dailyAverageCoList);
+            List<Map<String, Object>> dailyLpgAverageList = statisticsDataLpg.calculateDailyAverages(macAddress);
+            model.addAttribute("dailyAverageLpgList", dailyLpgAverageList);
+            List<Map<String, Object>> dailySmokeAverageList = statisticsDataSmoke.calculateDailyAverages(macAddress);
+            model.addAttribute("dailyAverageSmokeList", dailySmokeAverageList);
+            List<Map<String, Object>> radarChartDataCoList = statisticsDataCoLevel.prepareRadarChartData(macAddress);
+            model.addAttribute("radarChartDataCoList", radarChartDataCoList);
+            List<Map<String, Object>> radarChartDataSmokeList = statisticsDataSmoke.prepareRadarChartData(macAddress);
+            model.addAttribute("radarChartDataSmokeList", radarChartDataSmokeList);
+            List<Map<String, Object>> radarChartDataLpgList = statisticsDataLpg.prepareRadarChartData(macAddress);
+            model.addAttribute("radarChartDataLpgList", radarChartDataLpgList);
+            List<Map<String, Object>> polarChartDataList = statisticsDataCoLevel.preparePolarChartData(macAddress);
+            model.addAttribute("polarChartDataCoList", polarChartDataList);
+            List<Map<String, Object>> polarChartDataLpg = statisticsDataLpg.preparePolarChartData(macAddress);
+            model.addAttribute("polarChartDataLpgList", polarChartDataLpg);
+            List<Map<String, Object>> polarChartDataSmokeList = statisticsDataSmoke.preparePolarChartData(macAddress);
+            model.addAttribute("polarChartDataSmokeList", polarChartDataSmokeList);
         } catch (Exception e) {
             logger.error("Error fetching data for MAC Address: {}", macAddress, e);
         }
-
-        return "gasLeakReports";  // Thymeleaf template for the reports page
+        return "gasLeakReports";
     }
 }
