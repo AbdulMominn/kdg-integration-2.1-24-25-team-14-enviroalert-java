@@ -15,44 +15,10 @@ import java.util.stream.Collectors;
 public class StatisticsDataCoLevel implements StatisticsDataService {
 
     private static final Logger logger = LoggerFactory.getLogger(StatisticsDataCoLevel.class);
-
     private final SensorDataService sensorDataService;
-
-
 
     public StatisticsDataCoLevel(SensorDataService sensorDataService) {
         this.sensorDataService = sensorDataService;
-    }
-
-
-    @Override
-    public Map<String, Object> prepareData(String macAddress) {
-        logger.debug("Preparing data for MAC address: {}", macAddress);
-        Map<String, Map<String, Double>> todayCoData = groupDataForToday(macAddress);
-        Map<String, List<Map<String, Object>>> currentWeekCOData = groupDataForCurrentWeek(macAddress);
-        Map<String, List<Map<String, Object>>> previousWeekCoData = groupDataForPreviousWeek(macAddress);
-        Map<String, Double> weekAvgCOData = calculateWeeklyAverages(macAddress);
-        Map<String, Double> dailyAverages = calculateDailyAverages(macAddress);
-        Map<String, Object> result = new HashMap<>();
-        result.put("todayCoData", todayCoData);
-        result.put("currentWeekCoData", currentWeekCOData);
-        result.put("previousWeekCoData", previousWeekCoData);
-        result.put("weeklyCoAverages", weekAvgCOData);
-        result.put("dailyCoAverages", dailyAverages);
-        logger.debug("Data prepared for MAC address: {}", macAddress);
-        return result;
-    }
-
-    private Map<String, List<Map<String, Object>>> filterCOData(Map<String, List<Map<String, Object>>> data) {
-        return data.entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        entry -> entry.getValue().stream()
-                                .map(map -> map.entrySet().stream()
-                                        .filter(e -> "coLevel".equals(e.getKey()))
-                                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)))
-                                .collect(Collectors.toList())
-                ));
     }
 
     @Override
@@ -73,73 +39,36 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
                             return dataPoint;
                         }, Collectors.toList())
                 ));
-        return filterCOData(groupedData);
+        return groupedData;
     }
 
     @Override
-    public Map<String, Map<String, Double>> groupDataForToday(String macAddress) {
+    public List<Map<String, Object>> groupDataForToday(String macAddress) {
         LocalDate today = LocalDate.now();
         logger.debug("Grouping data for today ({}), for MAC address: {}", today, macAddress);
-        Map<String, List<SensorData>> results = sensorDataService.getSensorDataByMacAddress(macAddress).stream()
+        List<Map<String, Object>> todayCoData = sensorDataService.getSensorDataByMacAddress(macAddress).stream()
                 .filter(sensorData -> sensorData.getTimestamp().toLocalDate().equals(today))
-                .collect(Collectors.groupingBy(sensorData -> sensorData.getTimestamp().toLocalTime().toString()));
-        Map<String, Map<String, Double>> groupedData = results.entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        entry -> {
-                            Map<String, Double> coLevelMap = new HashMap<>();
-                            entry.getValue().forEach(sensorData -> {
-                                coLevelMap.put("coLevel", sensorData.getCoLevel());
-                            });
-                            return coLevelMap;
-                        }
-                ));
-
-        logger.debug("Filtered CO data for today: {}", groupedData);
-        return groupedData;
-    }
-
-
-
-    @Override
-    public Map<String, List<Map<String, Object>>> groupDataForCurrentWeek(String macAddress) {
-        LocalDate startOfWeek = LocalDate.now().with(DayOfWeek.MONDAY);
-        LocalDate endOfWeek = startOfWeek.plusDays(6);
-
-        logger.debug("Grouping data for the current week from {} to {} for MAC address: {}", startOfWeek, endOfWeek, macAddress);
-
-        Map<String, List<Map<String, Object>>> groupedData = groupDataForPeriod(macAddress, startOfWeek, endOfWeek);
-        logger.debug("Grouped data for the current week: {}", groupedData);
-
-        return groupedData;
-    }
-
-
-    @Override
-    public Map<String, List<Map<String, Object>>> groupDataForPreviousWeek(String macAddress) {
-        LocalDate startOfPreviousWeek = LocalDate.now().with(DayOfWeek.MONDAY).minusWeeks(1);
-        LocalDate endOfPreviousWeek = startOfPreviousWeek.plusDays(6);
-
-        logger.debug("Grouping data for the previous week from {} to {} for MAC address: {}", startOfPreviousWeek, endOfPreviousWeek, macAddress);
-
-        Map<String, List<Map<String, Object>>> groupedData = groupDataForPeriod(macAddress, startOfPreviousWeek, endOfPreviousWeek);
-
-        logger.debug("Grouped data for the previous week: {}", groupedData);
-
-        return groupedData;
+                .map(sensorData -> {
+                    Map<String, Object> dataPoint = new HashMap<>();
+                    dataPoint.put("time", sensorData.getTimestamp().toLocalTime().toString());
+                    dataPoint.put("coLevel", sensorData.getCoLevel());
+                    return dataPoint;
+                })
+                .collect(Collectors.toList());
+        logger.debug("Filtered CO data for today: {}", todayCoData);
+        return todayCoData;
     }
 
     @Override
-    public Map<String, Double> calculateWeeklyAverages(String macAddress) {
-        logger.debug("Calculating monthly averages for MAC address: {}", macAddress);
+    public List<Map<String, Object>> calculateWeeklyAverages(String macAddress) {
+        logger.debug("Calculating weekly CO averages for MAC address: {}", macAddress);
         LocalDate today = LocalDate.now();
         LocalDate firstDayOfMonth = today.withDayOfMonth(1);
         LocalDate lastDayOfMonth = today.withDayOfMonth(today.lengthOfMonth());
         int daysInMonth = today.lengthOfMonth();
         int daysInWeek = 7;
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
-
-        Map<Integer, List<Double>> weekCOLevels = new HashMap<>();
+        Map<Integer, List<Double>> weekCoLevels = new HashMap<>();
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             int dayOfMonth = date.getDayOfMonth();
@@ -147,43 +76,108 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
             if (weekOfMonth > (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0)) {
                 weekOfMonth = (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0);
             }
-
             for (Map<String, Object> dataPoint : entry.getValue()) {
                 Double coLevel = (Double) dataPoint.get("coLevel");
-                weekCOLevels.computeIfAbsent(weekOfMonth, k -> new ArrayList<>()).add(coLevel);
+                weekCoLevels.computeIfAbsent(weekOfMonth, k -> new ArrayList<>()).add(coLevel);
             }
         }
-
-        Map<String, Double> weeklyAverages = new HashMap<>();
-        for (Map.Entry<Integer, List<Double>> weekEntry : weekCOLevels.entrySet()) {
+        List<Map<String, Object>> weeklyAverages = new ArrayList<>();
+        for (Map.Entry<Integer, List<Double>> weekEntry : weekCoLevels.entrySet()) {
             Double average = weekEntry.getValue().stream()
                     .mapToDouble(Double::doubleValue)
                     .average()
                     .orElse(0.0);
-            weeklyAverages.put("Week " + weekEntry.getKey(), average);
+            Map<String, Object> weekData = new HashMap<>();
+            weekData.put("week", "Week " + weekEntry.getKey());
+            weekData.put("averageCoLevel", average);
+            weeklyAverages.add(weekData);
         }
-
-        logger.debug("Monthly weekly averages calculated: {}", weeklyAverages);
+        logger.debug("Weekly CO averages calculated: {}", weeklyAverages);
         return weeklyAverages;
     }
 
+
     @Override
-    public Map<String, Double> calculateDailyAverages(String macAddress) {
-        logger.debug("Calculating daily averages for MAC address: {}", macAddress);
+    public List<Map<String, Object>> calculateDailyAverages(String macAddress) {
         LocalDate today = LocalDate.now();
         LocalDate firstDayOfMonth = today.withDayOfMonth(1);
         LocalDate lastDayOfMonth = today.withDayOfMonth(today.lengthOfMonth());
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
-        Map<String, Double> dailyAverages = new HashMap<>();
+        List<Map<String, Object>> dailyAverages = new ArrayList<>();
+
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             double dailyAverage = entry.getValue().stream()
                     .mapToDouble(dataPoint -> (Double) dataPoint.get("coLevel"))
                     .average()
                     .orElse(0.0);
-            dailyAverages.put(date.toString(), dailyAverage);
+            Map<String, Object> dataPoint = new HashMap<>();
+            dataPoint.put("date", date.toString());
+            dataPoint.put("average", dailyAverage);
+            dailyAverages.add(dataPoint);
         }
-        logger.debug("Calculated daily averages for the month: {}", dailyAverages);
         return dailyAverages;
+    }
+
+
+    @Override
+    public List<Map<String, Object>> prepareRadarChartData(String macAddress) {
+        LocalDate startOfWeek = LocalDate.now().with(DayOfWeek.MONDAY);
+        LocalDate endOfWeek = startOfWeek.plusDays(6);
+        logger.debug("Grouping data for the current week from {} to {} for MAC address: {}", startOfWeek, endOfWeek, macAddress);
+        Map<String, List<Map<String, Object>>> weekData = groupDataForPeriod(macAddress, startOfWeek, endOfWeek);
+        logger.debug("Raw grouped data for the week: {}", weekData);
+        List<Map<String, Object>> radarChartData = new ArrayList<>();
+        List<DayOfWeek> daysOfWeek = Arrays.asList(
+                DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
+                DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
+        for (DayOfWeek day : daysOfWeek) {
+            LocalDate currentDay = startOfWeek.with(day);
+            String dayKey = currentDay.toString();
+            List<Map<String, Object>> dailyData = weekData.getOrDefault(dayKey, new ArrayList<>());
+            logger.debug("Data for {} ({}): {}", day.name(), currentDay, dailyData);
+            double averageCoLevel = dailyData.isEmpty()
+                    ? 0.0
+                    : dailyData.stream()
+                    .mapToDouble(data -> (double) data.get("coLevel"))
+                    .average()
+                    .orElse(0.0);
+            logger.debug("Average CO level for {}: {}", day.name(), averageCoLevel);
+            Map<String, Object> dayData = new HashMap<>();
+            dayData.put("day", day.name());
+            dayData.put("coLevel", averageCoLevel);
+            radarChartData.add(dayData);
+        }
+        logger.debug("Final radar chart data: {}", radarChartData);
+        return radarChartData;
+    }
+
+
+    @Override
+    public List<Map<String, Object>> preparePolarChartData(String macAddress) {
+        LocalDate startOfPreviousWeek = LocalDate.now().minusWeeks(1).with(DayOfWeek.MONDAY);
+        LocalDate endOfPreviousWeek = startOfPreviousWeek.plusDays(6);
+        logger.debug("Grouping data for the previous week from {} to {} for MAC address: {}", startOfPreviousWeek, endOfPreviousWeek, macAddress);
+        Map<String, List<Map<String, Object>>> weekData = groupDataForPeriod(macAddress, startOfPreviousWeek, endOfPreviousWeek);
+        List<Map<String, Object>> polarChartData = new ArrayList<>();
+        List<DayOfWeek> daysOfWeek = Arrays.asList(
+                DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
+                DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
+        for (DayOfWeek day : daysOfWeek) {
+            LocalDate currentDay = startOfPreviousWeek.with(day);
+            String dayKey = currentDay.toString();
+            List<Map<String, Object>> dailyData = weekData.getOrDefault(dayKey, new ArrayList<>());
+            double averageCoLevel = dailyData.isEmpty()
+                    ? 0.0
+                    : dailyData.stream()
+                    .mapToDouble(data -> (double) data.get("coLevel"))
+                    .average()
+                    .orElse(0.0);
+            Map<String, Object> dayData = new HashMap<>();
+            dayData.put("day", day.name());
+            dayData.put("coLevel", averageCoLevel);
+            polarChartData.add(dayData);
+        }
+        return polarChartData;
     }
 }

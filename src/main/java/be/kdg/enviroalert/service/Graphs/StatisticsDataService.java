@@ -5,19 +5,18 @@ import java.util.List;
 import java.util.Map;
 
 public interface StatisticsDataService {
-    Map<String, Object> prepareData(String macAddress);
 
     Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate);
 
-    Map<String, Map<String, Double>> groupDataForToday(String macAddress);
+    List<Map<String, Object>> groupDataForToday(String macAddress);
 
-    Map<String, List<Map<String, Object>>> groupDataForCurrentWeek(String macAddress);
+    List<Map<String, Object>> calculateWeeklyAverages(String macAddress);
 
-    Map<String, List<Map<String, Object>>> groupDataForPreviousWeek(String macAddress);
+    List<Map<String, Object>> calculateDailyAverages(String macAddress);
 
-    Map<String, Double> calculateWeeklyAverages(String macAddress);
+    List<Map<String, Object>> prepareRadarChartData(String macAddress);
 
-    Map<String, Double> calculateDailyAverages(String macAddress);
+    List<Map<String, Object>> preparePolarChartData(String macAddress);
 
 
 }
