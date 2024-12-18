@@ -77,12 +77,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 public class ArduinoController {
     private final SensorService sensorService;
     private final UserRepository userRepository;
 
     Sensor sensor = new Sensor();
+
 
     public ArduinoController(SensorService sensorService, UserRepository userRepository) {
         this.sensorService = sensorService;
@@ -93,8 +96,14 @@ public class ArduinoController {
     public String newArduino(Model model, @AuthenticationPrincipal UserDetails userDetails) {
         String email = userDetails.getUsername();
         User user = userRepository.findByEmail(email);
+
+
+        List<Sensor> userSensors = sensorService.getSensorsByUser(user);
+
+        if (!userSensors.isEmpty()) {
+            model.addAttribute("sensor", userSensors.getFirst()); // Display the first sensor
+        }
         model.addAttribute("sensors", sensorService.getSensorsByUser(user));
-        model.addAttribute("sensor", sensorService.getSensorsByUser(user).getFirst());
         return "Add Device";
     }
 
@@ -128,6 +137,7 @@ public class ArduinoController {
         System.out.println("Deleted sensor with MAC Address: " + macAddress);
         return "redirect:/AddDevice";
     }
+
 
 
     @PostMapping("/editSensor")
