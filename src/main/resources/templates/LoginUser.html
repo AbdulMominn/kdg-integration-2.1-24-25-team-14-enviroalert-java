@@ -11,7 +11,6 @@
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
@@ -31,9 +30,14 @@
 
             <form th:action="@{/login}" method="post">
                 <!-- Username -->
+<!--                <div class="form-group">-->
+<!--                    <label for="username" class="text-black">Username</label>-->
+<!--                    <input type="text" class="form-control bg-primary-subtle rounded-5" id="username" name="username" placeholder="Enter Username" required>-->
+<!--                </div>-->
+              <!--Email-->
                 <div class="form-group">
-                    <label for="username" class="text-black">Username</label>
-                    <input type="text" class="form-control bg-primary-subtle rounded-5" id="username" name="username" placeholder="Enter Username" required>
+                    <label for="email" class="text-black">Email</label>
+                    <input type="email" class="form-control bg-primary-subtle rounded-5" id="email" name="username" placeholder="Enter Your Email" required>
                 </div>
 
                 <!-- Password -->

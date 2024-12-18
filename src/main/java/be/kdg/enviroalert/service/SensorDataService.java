@@ -6,7 +6,6 @@ import java.util.List;
 
 
 public interface SensorDataService {
-
     void saveAll(List<SensorData> sensorDataList);
     List<SensorData> getAllSensorData();
     List<SensorData> getSensorDataByMacAddress(String macAddress);

@@ -10,27 +10,28 @@ import java.util.List;
 import java.util.Objects;
 
 @Entity
-@Table(name="users")
-public class User  implements UserDetails {
+@Table(name = "users")
+public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long user_id;
 
     private String username;
     private String password;
+
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Sensor> sensors;
 
     public User() {
-    }
-
-    public List<Sensor> getSensors() {
-        return sensors;
     }
 
     public Long getUser_id() {
@@ -39,10 +40,6 @@ public class User  implements UserDetails {
 
     public void setUser_id(Long user_id) {
         this.user_id = user_id;
-    }
-
-    public String getUsername() {
-        return username;
     }
 
     @Override
@@ -65,13 +62,17 @@ public class User  implements UserDetails {
         return UserDetails.super.isEnabled();
     }
 
+    public String getUsername() {
+        return email;
+    }
+
     public void setUsername(String username) {
         this.username = username;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return List.of(() -> role.name());
     }
 
     public String getPassword() {
@@ -90,13 +91,24 @@ public class User  implements UserDetails {
         this.email = email;
     }
 
-
     public Gender getGender() {
         return gender;
     }
 
     public void setGender(Gender gender) {
         this.gender = gender;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public List<Sensor> getSensors() {
+        return sensors;
     }
 
     public void setSensors(List<Sensor> sensors) {
@@ -124,13 +136,11 @@ public class User  implements UserDetails {
     @Override
     public String toString() {
         return "User{" +
-                "id=" + user_id+
+                "id=" + user_id +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", email='" + email + '\'' +
                 ", gender=" + gender +
                 '}';
     }
-
-
 }

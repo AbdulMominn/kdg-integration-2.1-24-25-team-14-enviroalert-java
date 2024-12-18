@@ -13,6 +13,6 @@ public interface UserService {
     void saveAll(List<User> userList);
     List<User> getAllUsers();
     User getUserByUsername(String username);
-    Optional<User> getUserByEmail(String email);
+    User getUserByEmail(String email);
     void deleteUser(Long id);
 }

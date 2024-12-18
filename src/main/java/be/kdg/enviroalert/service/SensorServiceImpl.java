@@ -27,6 +27,7 @@ public class SensorServiceImpl implements SensorService {
         return sensorRepository.findAllByUser(user);
     }
 
+
     @Override
     public void saveAll(List<Sensor> sensorList) {
         sensorRepository.saveAll(sensorList);
@@ -46,4 +47,15 @@ public class SensorServiceImpl implements SensorService {
     public List<Sensor> getSensorsByStatus(String status) {
         return sensorRepository.findByStatus(status);
     }
+
+    public void deleteSensorByMacAddress(String macAddress) {
+        Sensor sensor = sensorRepository.findByMacAddress(macAddress);
+        sensorRepository.delete(sensor);
+    }
+
+    public void updateSensor(Sensor sensor) {
+        sensorRepository.save(sensor);
+    }
+
+
 }

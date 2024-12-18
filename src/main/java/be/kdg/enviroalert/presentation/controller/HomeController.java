@@ -16,20 +16,15 @@ public class HomeController {
         return "FAQ";
     }
 
-    @GetMapping("/GasLeakReports")
-    public String showReportsPage() {
-        return "gasLeakReports";
-    }
-
     @GetMapping("/Guide")
     public String showGuidePage() {
         return "guide";
     }
 
-//    @GetMapping("/Home")
-//    public String showHomePage() {
-//        return "MainPage";
-//    }
+    @GetMapping("/Home")
+    public String showHomePage() {
+        return "index";
+    }
 
     @GetMapping("/team")
     public String showTeamPage() {
@@ -44,6 +39,12 @@ public class HomeController {
     public String showIndexPage() {
         return "index";
     }
+
+
+//    @GetMapping("/AddDevice")
+//    public String showAddDevicePage() {
+//        return "Add Device";
+//    }
 
 
 }

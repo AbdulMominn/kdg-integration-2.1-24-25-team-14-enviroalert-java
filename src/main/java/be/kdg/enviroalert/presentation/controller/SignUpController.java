@@ -1,8 +1,8 @@
 package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.Gender;
+import be.kdg.enviroalert.domain.Role;
 import be.kdg.enviroalert.domain.User;
-import be.kdg.enviroalert.repository.UserRepository;
 import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,6 +54,7 @@ public class SignUpController {
         user.setPassword(passwordEncoder.encode(password));
         user.setEmail(email);
         user.setGender(gender);
+        user.setRole(Role.USER);
         userService.createUser(user);
         return "redirect:/Login";
 

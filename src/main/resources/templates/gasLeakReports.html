@@ -5,115 +5,517 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>EnviroAlert</title>
-<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">-->
-<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>-->
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
+    <!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+    <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>-->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chart.js'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chartjs-chart-boxplot@0.1.0/dist/chartjs-chart-boxplot.min.js'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/luxon@3.0.4/build/global/luxon.min.js'}"></script>
+    <script th:src="@{'https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.0'}"></script>
+
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
-    <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  </head>
-  <body>
-  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    <script src="/javascript/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="/javascript/index.js"></script>
 
-    <!--HEADER AND IMAGE-->
-    <div class="GasLeakReportIMAGE_and_header_div">
-        <header>
+<!--HEADER AND IMAGE-->
+<div class="GasLeakReportIMAGE_and_header_div">
+    <header>
 
-            <nav class="navbar navbar-expand-md fixed-top bg-black opacity-75">
-                <div class="container-fluid">
-                    <a class="navbar-brand h1 text-white" href="/Home">EnviroAlert</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon "></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <div class="mx-auto">
-                            <ul class="navbar-nav ">
-                                <li class="nav-item mx-5">
-                                    <a class="nav-link active text-white" aria-current="page" href="/Home">Home</a>
-                                </li>
-                                <li class="nav-item mx-5">
-                                    <a class="nav-link text-white" href="/GasLeakReports">Gas Leaks Reports</a>
-                                </li>
-                                <li class="nav-item mx-5 ">
-                                    <a class="nav-link text-white" href="/contact">Contact</a>
-                                </li>
-                                <li class="nav-item mx-5">
-                                    <a class="nav-link text-white" href="/team">Team</a>
-                                </li>
-                                <li class="nav-item mx-5">
-                                    <a class="nav-link text-white" href="/FAQ">FAQ</a>
-                                </li>
-                                <li class="nav-item mx-5">
-                                    <a class="nav-link text-white" href="/Guide">Guide & Install</a>
-                                </li>
-                            </ul>
-                        </div>
+        <nav class="navbar navbar-expand-md fixed-top bg-black opacity-75">
+            <div class="container-fluid">
+                <a class="navbar-brand h1 text-white" href="/Home">EnviroAlert</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon "></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <div class="mx-auto">
+                        <ul class="navbar-nav ">
+                            <li class="nav-item mx-5">
+                                <a class="nav-link active text-white" aria-current="page" href="/Home">Home</a>
+                            </li>
+                            <li class="nav-item mx-5">
+                                <a class="nav-link text-white" href="/AddDevice">Add Device</a>
+                            </li>
+                            <li class="nav-item mx-5 ">
+                                <a class="nav-link text-white" href="/contact">Contact</a>
+                            </li>
+                            <li class="nav-item mx-5">
+                                <a class="nav-link text-white" href="/team">Team</a>
+                            </li>
+                            <li class="nav-item mx-5">
+                                <a class="nav-link text-white" href="/FAQ">FAQ</a>
+                            </li>
+                            <li class="nav-item mx-5">
+                                <a class="nav-link text-white" href="/Guide">Guide & Install</a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
+            </div>
 
-            </nav>
+        </nav>
 
 
-        </header>
+    </header>
+</div>
+
+
+<!--TEXT AREA-->
+<div class="GasLeakReportTEXT text-black d-flex justify-content-center align-items-center">
+    <div class="text-center text-black">
+        <h5>ENVIRO ALERT</h5>
+        <h1>Gas Leak Reports</h1>
+        <p class="text-black">Here you can find all the gas leak information.<br>Real time monitoring along with your
+            historical data.<code> Predictive Analysis is in development.</code>.
+            <br>
+            <strong class="text-black">Please Select A specific device from <code><a href="/AddDevice">Add
+                Arduino</a></code> page
+                <br> to view its Graphs and history.</strong></p>
+
     </div>
+</div>
 
-    <!--TEXT AREA-->
-    <div class="GasLeakReportTEXT text-black d-flex justify-content-center align-items-center">
-        <div class="text-center text-black">
-            <h5>ENVIRO ALERT</h5>
-            <h1 >Gas Leak Reports</h1>
-            <p class="text-black" >Here you can find all the gas leak information.<br>Real time monitoring along with your historical data.<code> Predictive Analysis is in development.</code>.</p>
 
+<main class=" p-0">
+
+    <section class="GasleakChart1 p-5">
+        <div class=" Graph_1 rounded-5 shadow-lg">
+            <canvas id="todayLineChart" style="width: 100%; height: 500px;"></canvas>
         </div>
-    </div>
+    </section>
 
-    <section class="GasleakChart border border-3 border-danger">
-        <div class="border border-3 border-success">
-            <div id="chart_div" style="width: 100%; height: 500px;"></div>
+    <section class="GasleakChart2 d-flex justify-content-between p-5">
+        <div class="Graph_2 shadow-lg">
+            <canvas id="polarChartCoCanvas" style="width: 100%; height: 500px;"></canvas>
         </div>
-
+        <div class=" Graph_3 shadow-lg">
+            <canvas id="polarChartSmokeCanvas" style="width: 100%; height: 500px;"></canvas>
+        </div>
     </section>
 
 
+    <section class="GasleakChart3 d-flex justify-content-between p-5">
+        <div class="Graph_4 shadow-lg">
+            <canvas id="polarChartLpgCanvas" style="width: 100%; height: 500px;"></canvas>
+        </div>
+        <div class=" Graph_5 shadow-lg">
+            <canvas id="radarChartCanvas" style="width: 100%; height: 500px;"></canvas>
+        </div>
+    </section>
 
-    <!--FOOTER-->
-    <footer class="footer text-white pt-5 opacity-100 ">
-        <div class="container">
-            <div class="row justify-content-evenly">
-                <div class="footer-left col-md-4 mb-3 ">
-                    <h3 class="text-uppercase">Enviro Alert</h3>
-                    <p>Ensuring safety with real-time gas leak detection.</p>
-                </div>
+    <section class="GasleakChart4 d-flex justify-content-between p-5">
+        <div class="Graph_6  shadow-lg ">
+            <canvas id="weeklyAverage" style="width: 100%; height: 500px;"></canvas>
+        </div>
 
-                <div class="col-md-4 mb-3 ">
-                    <h4 class="text-uppercase">Quick Links</h4>
-                    <ul class="list-unstyled">
-                        <li><a href="/Home" class="text-light text-decoration-none">Home</a></li>
-                        <li><a href="/FAQ" class="text-light text-decoration-none">FAQ</a></li>
-                        <li><a href="/contact" class="text-light text-decoration-none">Contact</a></li>
-                        <li><a href="/Guide" class="text-light text-decoration-none">Guide & Installation</a></li>
-                    </ul>
-                </div>
+        <div class="Graph_7  shadow-lg ">
+            <canvas id="dailyAverage" style="width: 100%; height: 500px;"></canvas>
+        </div>
 
-                <div class="footer-right col-md-4 mb-3 ">
-                    <h4 class="text-uppercase">Contact Us</h4>
-                    <p>Email: <a href="mailto:abdulmomin.momin@student.kdg.be" class="text-light">abdulmomin.momin@student.kdg.be</a></p>
-                    <p>KdG University</p>
-                </div>
+    </section>
+</main>
+
+<script th:inline="javascript">
+    var todayCoData = /*[[${todayCoData}]]*/ [];
+    var todayLpgData = /*[[${todayLpgData}]]*/ [];
+    var todaySmokeData = /*[[${todaySmokeData}]]*/ [];
+
+    console.log(todayCoData);
+    console.log(todayLpgData);
+    console.log(todaySmokeData);
+
+    const labels = todayCoData.map(dataPoint => dataPoint.time);
+    const coData = todayCoData.map(dataPoint => dataPoint.coLevel);
+    const lpgData = todayLpgData.map(dataPoint => dataPoint.lpgLevel);
+    const smokeData = todaySmokeData.map(dataPoint => dataPoint.smokeLevel);
+
+    const ctx = document.getElementById('todayLineChart').getContext('2d');
+    const gasLevelsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'CO Levels',
+                    data: coData,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.4
+                },
+                {
+                    label: 'LPG Levels',
+                    data: lpgData,
+                    borderColor: 'rgb(57,14,168)',
+                    backgroundColor: 'rgb(22,4,69)',
+                    tension: 0.4
+                },
+                {
+                    label: 'Smoke Levels',
+                    data: smokeData,
+                    borderColor: 'rgb(221,4,4)',
+                    backgroundColor: 'rgb(25,7,71)',
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Time'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Levels'
+                    },
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            }
+        }
+    });
+</script>
+
+
+<script th:inline="javascript">
+    const weeklyCoData = /*[[${weeklyCoAverageList}]]*/ [];
+    const weeklyLpgData = /*[[${weeklyLpgAverageList}]]*/ [];
+    const weeklySmokeData = /*[[${weeklySmokeAverageList}]]*/ [];
+    console.log(weeklyCoData, weeklyLpgData, weeklySmokeData);
+
+    const weeks = weeklyCoData.map(item => item.week);
+    const coLevels = weeklyCoData.map(item => item.averageCoLevel);
+    const lpgLevels = weeklyLpgData.map(item => item.averageLpgLevel);
+    const smokeLevels = weeklySmokeData.map(item => item.averageSmokeLevel);
+
+    const context = document.getElementById("weeklyAverage").getContext("2d");
+    new Chart(context, {
+        type: "bar",
+        data: {
+            labels: weeks,
+            datasets: [
+                {
+                    label: "CO Weekly Average (ppm)",
+                    data: coLevels,
+                    backgroundColor: "rgba(255, 159, 64, 0.6)",
+                    borderColor: "rgba(255, 159, 64, 1)",
+                    borderWidth: 1
+                },
+                {
+                    label: "LPG Weekly Average (ppm)",
+                    data: lpgLevels,
+                    backgroundColor: "rgba(54, 162, 235, 0.6)",
+                    borderColor: "rgba(54, 162, 235, 1)",
+                    borderWidth: 1
+                },
+                {
+                    label: "Smoke Weekly Average (ppm)",
+                    data: smokeLevels,
+                    backgroundColor: "rgba(221, 4, 4, 0.6)",
+                    borderColor: "rgba(232, 17, 131, 1)",
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {position: "top"},
+                title: {display: true, text: "Weekly Averages: CO, LPG, and Smoke"},
+                tooltip: {enabled: true}
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {display: true, text: "ppm"}
+                }
+            }
+        }
+    });
+</script>
+
+<script th:inline="javascript">
+    const dailyAverageCoData = /*[[${dailyAverageCoList}]]*/ [];
+    const dailyAverageLpgData = /*[[${dailyAverageLpgList}]]*/ [];
+    const dailyAverageSmokeData = /*[[${dailyAverageSmokeList}]]*/ [];
+
+    console.log(dailyAverageCoData, dailyAverageLpgData, dailyAverageSmokeData);
+
+    const dates = dailyAverageCoData.map(item => item.date);
+    const coAverages = dailyAverageCoData.map(item => item.average);
+    const lpgAverages = dailyAverageLpgData.map(item => item.average);
+    const smokeAverages = dailyAverageSmokeData.map(item => item.average);
+
+    const context1 = document.getElementById("dailyAverage").getContext("2d");
+    new Chart(context1, {
+        type: "bar",
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: "CO Daily Average (ppm)",
+                    data: coAverages,
+                    backgroundColor: "rgba(68,189,8,0.6)",
+                    borderColor: "rgb(53,122,7)",
+                    borderWidth: 1,
+                    borderRadius: 10,
+                },
+                {
+                    label: "LPG Daily Average (ppm)",
+                    data: lpgAverages,
+                    backgroundColor: "rgba(13,104,165,0.6)",
+                    borderColor: "rgb(70,10,234)",
+                    borderWidth: 1,
+                    borderRadius: 10,
+                },
+                {
+                    label: "Smoke Daily Average (ppm)",
+                    data: smokeAverages,
+                    backgroundColor: "rgba(221, 4, 4, 0.6)",
+                    borderColor: "rgba(232, 17, 131, 1)",
+                    borderWidth: 1,
+                    borderRadius: 10,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {position: "top"},
+                title: {display: true, text: "Daily Averages: CO, LPG, and Smoke"},
+                tooltip: {enabled: true}
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {display: true, text: "ppm"}
+                }
+            }
+        }
+    });
+</script>
+
+<script th:inline="javascript">
+    const radarChartDataCo = /*[[${radarChartDataCoList}]]*/ [];
+    const radarChartDataSmoke = /*[[${radarChartDataSmokeList}]]*/ [];
+    const radarChartDataLpg = /*[[${radarChartDataLpgList}]]*/ [];
+
+    console.log(radarChartDataCo, radarChartDataSmoke, radarChartDataLpg);
+
+    const ls = radarChartDataCo.map(dataPoint => dataPoint.day);
+    const coRadar = radarChartDataCo.map(dataPoint => dataPoint.coLevel);
+    const smokeRadar = radarChartDataSmoke.map(dataPoint => dataPoint.smokeLevel);
+    const lpgRadar = radarChartDataLpg.map(dataPoint => dataPoint.lpgLevel);
+
+    const cx = document.getElementById('radarChartCanvas').getContext('2d');
+
+    const radarChart = new Chart(cx, {
+        type: 'radar',
+        data: {
+            labels: ls,
+            datasets: [
+                {
+                    label: 'CO Levels',
+                    data: coRadar,
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Smoke Levels',
+                    data: smokeRadar,
+                    backgroundColor: 'rgb(199,166,255)',
+                    borderColor: 'rgb(7,90,143)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'LPG Levels',
+                    data: lpgRadar,
+                    backgroundColor: 'rgba(68,189,8,0.6)',
+                    borderColor: 'rgb(53,122,7)',
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            scale: {
+                ticks: {
+                    beginAtZero: true
+                }
+            },
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            }
+        }
+    });
+</script>
+
+
+<script th:inline="javascript">
+    const polarChartDataCo = /*[[${polarChartDataCoList}]]*/ [];
+    const polarChartDataSmoke = /*[[${polarChartDataSmokeList}]]*/ [];
+    const polarChartDataLpg = /*[[${polarChartDataLpgList}]]*/ [];
+
+    console.log(polarChartDataCo, polarChartDataSmoke, polarChartDataLpg);
+
+    const l = polarChartDataCo.map(dataPoint => dataPoint.day);
+    const coPolar = polarChartDataCo.map(dataPoint => dataPoint.coLevel);
+    const smokePolar = polarChartDataSmoke.map(dataPoint => dataPoint.smokeLevel);
+    const lpgPolar = polarChartDataLpg.map(dataPoint => dataPoint.lpgLevel);
+
+    const commonPluginConfig = {
+        plugins: {
+            legend: {
+                position: 'top',
+                labels: {
+                    font: {
+                        size: 12
+                    }
+                }
+            },
+            tooltip: {
+                enabled: true,
+            }
+        }
+    };
+
+    const coChartCtx = document.getElementById('polarChartCoCanvas').getContext('2d');
+    new Chart(coChartCtx, {
+        type: 'polarArea',
+        data: {
+            labels: l,
+            datasets: [{
+                label: 'CO Levels',
+                data: coPolar,
+                backgroundColor: 'rgb(255,138,0)',
+                borderColor: 'rgb(181,94,8)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            ...commonPluginConfig,
+            responsive: true,
+            scale: {
+                ticks: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    const smokeChartCtx = document.getElementById('polarChartSmokeCanvas').getContext('2d');
+    new Chart(smokeChartCtx, {
+        type: 'polarArea',
+        data: {
+            labels: l,
+            datasets: [{
+                label: 'Smoke Levels',
+                data: smokePolar,
+                backgroundColor: 'rgba(199, 166, 255, 0.6)',
+                borderColor: 'rgba(7, 90, 143, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            ...commonPluginConfig,
+            responsive: true,
+            scale: {
+                ticks: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    const lpgChartCtx = document.getElementById('polarChartLpgCanvas').getContext('2d');
+    new Chart(lpgChartCtx, {
+        type: 'polarArea',
+        data: {
+            labels: l,
+            datasets: [{
+                label: 'LPG Levels',
+                data: lpgPolar,
+                backgroundColor: 'rgba(0,100,255,0.6)',
+                borderColor: 'rgb(4,9,74)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            ...commonPluginConfig,
+            responsive: true,
+            scale: {
+                ticks: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+<!--FOOTER-->
+<footer class="footer text-white pt-5 opacity-100 ">
+    <div class="container">
+        <div class="row justify-content-evenly">
+            <div class="footer-left col-md-4 mb-3 ">
+                <h3 class="text-uppercase">Enviro Alert</h3>
+                <p>Ensuring safety with real-time gas leak detection.</p>
+            </div>
+
+            <div class="col-md-4 mb-3 ">
+                <h4 class="text-uppercase">Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="/Home" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="/FAQ" class="text-light text-decoration-none">FAQ</a></li>
+                    <li><a href="/contact" class="text-light text-decoration-none">Contact</a></li>
+                    <li><a href="/Guide" class="text-light text-decoration-none">Guide & Installation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-right col-md-4 mb-3 ">
+                <h4 class="text-uppercase">Contact Us</h4>
+                <p>Email: <a href="mailto:abdulmomin.momin@student.kdg.be" class="text-light">abdulmomin.momin@student.kdg.be</a>
+                </p>
+                <p>KdG University</p>
             </div>
         </div>
+    </div>
 
-        <div class="footer-bottom text-center py-3">
-            <p class="mb-0">&copy; 2024 EnviroAlert. All rights reserved.</p>
-        </div>
-    </footer>
-    
-  </body>
+    <div class="footer-bottom text-center py-3">
+        <p class="mb-0">&copy; 2024 EnviroAlert. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
 </html>

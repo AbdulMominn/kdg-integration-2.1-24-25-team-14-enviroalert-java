@@ -13,7 +13,6 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
-    <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
@@ -27,9 +26,9 @@
     <div class="faq_div " >
         <header>
 
-            <nav class="navbar navbar-expand-md fixed-top">
+            <nav class="navbar navbar-expand-md fixed-top ">
                 <div class="container-fluid">
-                    <a class="navbar-brand h1 text-white" href="MainPage.html">EnviroAlert</a>
+                    <a class="navbar-brand h1 text-white" href="/Home">EnviroAlert</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon "></span>
                     </button>
@@ -40,7 +39,7 @@
                                     <a class="nav-link active text-white" aria-current="page" href="/Home">Home</a>
                                 </li>
                                 <li class="nav-item mx-5">
-                                    <a class="nav-link text-white" href="/GasLeakReports">Gas Leaks Reports</a>
+                                    <a class="nav-link text-white" href="/AddDevice">Add Device</a>
                                 </li>
                                 <li class="nav-item mx-5 ">
                                     <a class="nav-link text-white" href="/contact">Contact</a>
@@ -56,6 +55,16 @@
                                 </li>
                             </ul>
                         </div>
+                        <ul>
+                            <li class="nav-item"   th:if="${#authentication != null and #authentication.name != 'anonymousUser'}">
+                                <form th:action="@{/logout}" method="post" class="d-inline">
+                                    <button class="btn btn-light" type="submit">Logout</button>
+                                </form>
+                            </li>
+                            <li th:if="${#authentication == null or #authentication.name == 'anonymousUser'}">
+                                <a href="/Login" class="btn btn-light">Login</a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 

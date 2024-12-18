@@ -12,4 +12,6 @@ public interface SensorService {
     Sensor getSensorByMacAddress(String MacAddress);
     List<Sensor> getSensorsByStatus(String status);
     List<Sensor> getSensorsByUser(User user);
+    void deleteSensorByMacAddress(String macAddress);
+    void updateSensor(Sensor sensor);
 }
