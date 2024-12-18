@@ -29,21 +29,20 @@
         <thead>
         <tr>
             <th>ID</th>
-            <th>Name</th>
             <th>E-Mail</th>
-            <th>Reset Password</th>
+            <th>Role</th>
+            <th>Details</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="user : ${users}">
             <td th:text="${user.user_id}"></td>
-            <td th:text="${user.username}"></td>
             <td th:text="${user.email}"></td>
+            <td th:text="${user.role}"></td>
             <td>
-                <form th:action="@{/admin/reset-password}" method="post">
-                    <input type="hidden" name="userId" th:value="${user.user_id}"/>
-                    <button type="submit" class="btn btn-warning">Reset to Default</button>
-                </form>
+                <a th:href="@{/admin/user-details(userId=${user.user_id})}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-search"></i>
+                </a>
             </td>
         </tr>
         </tbody>
