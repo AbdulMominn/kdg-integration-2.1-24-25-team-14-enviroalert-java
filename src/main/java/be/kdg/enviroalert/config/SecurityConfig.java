@@ -70,7 +70,7 @@ public class SecurityConfig {
                         .requestMatchers("/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
 
                         // Other public endpoints
-                        .requestMatchers("/Signup", "/Login", "/Home", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
+                        .requestMatchers("/Signup", "/SignupUser", "/Login", "/Home", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
 
                         // Protected endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")
