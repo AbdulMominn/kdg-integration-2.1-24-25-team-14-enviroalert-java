@@ -64,7 +64,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/addArduino", "/login", "/logout", "/api/sensor-data/data", "/editSensor", "/deleteSensor"))
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        "/addArduino", "/login", "/logout", "/api/sensor-data/data", "/editSensor", "/deleteSensor", "/webjars/**", "/css/**", "/javascript/**", "/images/**"))
                 .authorizeHttpRequests(auth -> auth
                         // Allow static resources and webjars without authentication
                         .requestMatchers("/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
