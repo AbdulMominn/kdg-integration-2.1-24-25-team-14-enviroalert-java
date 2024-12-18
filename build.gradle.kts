@@ -35,6 +35,9 @@ dependencies {
     implementation("org.webjars:webjars-locator-core:0.48")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2")
+    implementation("org.webjars:jquery:3.6.4")
+    implementation("org.webjars:datatables:1.13.5")
+    implementation("org.webjars:datatables-plugins:1.13.6")
 }
 
 tasks.withType<Test> {
