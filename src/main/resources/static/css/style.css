@@ -22,7 +22,7 @@
 .wrapper_addDevice{
     background-image: url("images/product.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center 80%;
     /*background-attachment: fixed;*/
 }
 
@@ -44,7 +44,7 @@ body{
 
 .navbar{
     /* border: 4px solid aqua;     */
-    padding: 10px;
+    /*padding: 10px;*/
     z-index: 1000;
     transition: background-color 0.6s ease ,padding 0.5s ease;;
 }
@@ -122,6 +122,9 @@ main{
     padding-top:  80px; 
     
 }
+.container-fluid{
+    padding-right: 0px;
+}
 
 .main_div{
 
@@ -175,11 +178,11 @@ main{
     border: 4px solid;
     border-color: transparent;
     font-size: 16px;
-    background-color:rgb(98,107,58);
+    background-color: rgb(2, 13, 51);
     border-radius: 100px;
     font-weight: 600;
     /* color: rgb(0, 208, 255); */
-    box-shadow: 0 0 0 2px #6c7056;
+    box-shadow: 0 0 0 2px #878080;
     cursor: pointer;
     overflow: hidden;
     transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
@@ -188,7 +191,7 @@ main{
   .animated-button svg {
     position: absolute;
     width: 20px;
-    fill: rgb(255, 255, 255);
+    fill: rgb(186, 179, 179);
     z-index: 9;
     transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
   }
@@ -208,7 +211,7 @@ main{
     transform: translate(-50%, -50%);
     width: 20px;
     height: 20px;
-    background-color: rgba(40,64,53,255);
+    background-color: rgb(0, 0, 0);
     border-radius: 50%;
     opacity: 0;
     transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
@@ -224,7 +227,6 @@ main{
   
   .animated-button:hover {
     box-shadow: 0 0 0 12px transparent;
-    color: #5b0707;
     border-radius: 12px;
   }
   
@@ -241,7 +243,7 @@ main{
   }
   
   .animated-button:hover svg {
-    fill: rgb(98,107,58);
+    fill: rgb(255, 255, 255);
   }
   
   .animated-button:active {
@@ -470,18 +472,18 @@ h1{
 }
 .content-section3{
     /*border: 3px solid rgb(59, 1, 106);*/
-    width: 550px;
-    height: 350px;
+    /*width: 550px;*/
+    /*height: 350px;*/
     margin: 20px;
     
 }
 .contentbox-section3{
     /*border: 3px solid rgb(6, 255, 6);*/
-    width: 550px;
-    height: 350px;
-    margin: 20px;
+    /*width: 550px;*/
+    height: 300px;
+    /*margin: 20px;*/
     border-radius: 40px;
-    padding: 15px;
+    /*padding: 15px;*/
     box-sizing: border-box;
     word-wrap: break-word;
     background-color: rgb(98,107,58, 0.3);
@@ -963,7 +965,7 @@ h2{
  overflow: hidden;
  }
 
-.Graph_2, .Graph_3,.Graph_6,.Graph_7{
+.Graph_6,.Graph_7{
     height: 400px;
     width: 45%;
     border-radius: 50px;
@@ -971,6 +973,14 @@ h2{
     overflow: hidden;
 }
 
-.Graph_2:hover, .Graph_3:hover,.Graph_6:hover,.Graph_7:hover{
+.Graph_2, .Graph_3, .Graph_4, .Graph_5{
+    height: 400px;
+    width: 20%;
+    border-radius: 50px;
+    transition: transform 1s ease;
+    overflow: hidden;
+}
+
+.Graph_2:hover, .Graph_3:hover,.Graph_6:hover,.Graph_7:hover, .Graph_4:hover, .Graph_5:hover{
     transform: scale(1.05);
 }

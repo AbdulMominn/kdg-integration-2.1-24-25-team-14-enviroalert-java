@@ -22,6 +22,7 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         this.sensorDataService = sensorDataService;
     }
 
+
     @Override
     public Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate) {
         logger.debug("Grouping smoke data for period from {} to {} for MAC address: {}", startDate, endDate, macAddress);

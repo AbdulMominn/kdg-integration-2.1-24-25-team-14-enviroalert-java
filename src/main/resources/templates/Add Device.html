@@ -27,7 +27,7 @@
 
     <header>
 
-        <nav class="navbar navbar-expand-md fixed-top ">
+        <nav class="navbar navbar-expand-md">
             <div class="container-fluid">
                 <a class="navbar-brand h1 text-white" href="/Home">EnviroAlert</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -170,7 +170,10 @@
                             </div>
                             <div class="modal-body">
                                 <form th:action="@{/editSensor}" method="post">
-                                    <input type="hidden" name="OriginalMacAddress" th:value="${sensor.macAddress}" />
+                                    <div th:if="${sensor != null}">
+                                        <input type="hidden" name="OriginalMacAddress" th:value="${sensor.macAddress}" />
+                                    </div>
+
                                     <div class="mb-3">
                                         <label for="editSensorName" class="form-label text-black">Sensor Name</label>
                                         <input type="text" class="form-control" id="editSensorName" name="name" required>
@@ -198,7 +201,8 @@
 
     </main>
 
-    <footer class="footer text-white pt-5 opacity-100 bg-black">
+
+    <footer class="footer text-white pt-5 opacity-75 bg-black">
         <div class="container">
             <div class="row justify-content-evenly">
                 <div class="footer-left col-md-4 mb-3 ">
