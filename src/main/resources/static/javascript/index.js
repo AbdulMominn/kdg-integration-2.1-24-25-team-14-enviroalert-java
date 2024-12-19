@@ -6,4 +6,3 @@
             navBar.classList.remove('scrolled');
         }
 }
-
