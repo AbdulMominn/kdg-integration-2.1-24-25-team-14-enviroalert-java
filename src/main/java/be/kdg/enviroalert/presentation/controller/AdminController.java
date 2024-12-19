@@ -2,6 +2,7 @@ package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.User;
 import be.kdg.enviroalert.presentation.viewmodel.SensorDTO;
+import be.kdg.enviroalert.presentation.viewmodel.UserDTO;
 import be.kdg.enviroalert.service.SensorService;
 import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
@@ -38,7 +39,7 @@ public class AdminController {
      */
     @GetMapping("/dashboard")
     public String adminDashboard(Model model) {
-        List<User> users = userService.getAllUsers();
+        List<UserDTO> users = userService.getUserDTOs();
         model.addAttribute("users", users);
         return "admin/dashboard";
     }
