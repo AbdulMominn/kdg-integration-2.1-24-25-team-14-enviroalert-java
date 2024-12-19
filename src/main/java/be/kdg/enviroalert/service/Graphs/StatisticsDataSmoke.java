@@ -23,6 +23,16 @@ public class StatisticsDataSmoke implements StatisticsDataService {
     }
 
 
+    /**
+     * Groups smoke sensor data by date within a given period (startDate to endDate)
+     * for a specific MAC address.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @param startDate  The start date of the period.
+     * @param endDate    The end date of the period.
+     * @return A map where the key is the date as a string, and the value is a list of data points for that date.
+     */
+
     @Override
     public Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate) {
         logger.debug("Grouping smoke data for period from {} to {} for MAC address: {}", startDate, endDate, macAddress);
@@ -39,6 +49,13 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         return groupedData;
     }
 
+    /**
+     * Groups smoke sensor data for today for a specific MAC address.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @return A list of data points for today's sensor readings.
+     */
+
     @Override
     public List<Map<String, Object>> groupDataForToday(String macAddress) {
         LocalDate today = LocalDate.now();
@@ -53,6 +70,15 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         return todaySmokeData;
     }
 
+    /**
+     * Calculates weekly averages for smoke sensor data for a given MAC address.
+     * Groups data by week and calculates the average smoke level for each week.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @return A list of weekly averages for smoke levels.
+     */
+
+
     @Override
     public List<Map<String, Object>> calculateWeeklyAverages(String macAddress) {
         logger.debug("Calculating weekly smoke averages for MAC address: {}", macAddress);
@@ -63,10 +89,12 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         int daysInWeek = 7;
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
         Map<Integer, List<Double>> weekSmokeLevels = new HashMap<>();
+        // Process the monthly data and group by week
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             int dayOfMonth = date.getDayOfMonth();
             int weekOfMonth = (dayOfMonth - 1) / daysInWeek + 1;
+            // Ensure correct week number is calculated
             if (weekOfMonth > (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0)) {
                 weekOfMonth = (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0);
             }
@@ -75,6 +103,7 @@ public class StatisticsDataSmoke implements StatisticsDataService {
                 weekSmokeLevels.computeIfAbsent(weekOfMonth, k -> new ArrayList<>()).add(smokeLevel);
             }
         }
+        // Calculate weekly averages
         List<Map<String, Object>> weeklyAverages = new ArrayList<>();
         for (Map.Entry<Integer, List<Double>> weekEntry : weekSmokeLevels.entrySet()) {
             Double average = weekEntry.getValue().stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
@@ -87,6 +116,13 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         return weeklyAverages;
     }
 
+    /**
+     * Calculates daily averages for smoke sensor data within the current month.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @return A list of daily averages for smoke levels.
+     */
+
     @Override
     public List<Map<String, Object>> calculateDailyAverages(String macAddress) {
         LocalDate today = LocalDate.now();
@@ -94,7 +130,7 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         LocalDate lastDayOfMonth = today.withDayOfMonth(today.lengthOfMonth());
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
         List<Map<String, Object>> dailyAverages = new ArrayList<>();
-
+        // Loop through each date and calculate the daily average smoke level
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             double dailyAverage = entry.getValue().stream().mapToDouble(dataPoint -> (Double) dataPoint.get("smokeLevel")).average().orElse(0.0);
@@ -106,6 +142,12 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         return dailyAverages;
     }
 
+    /**
+     * Prepares the data needed for a radar chart, showing average smoke levels for each day of the current week.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @return A list of day names and their corresponding average smoke levels.
+     */
     @Override
     public List<Map<String, Object>> prepareRadarChartData(String macAddress) {
         LocalDate startOfWeek = LocalDate.now().with(DayOfWeek.MONDAY);
@@ -115,6 +157,7 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         logger.debug("Raw grouped data for the week: {}", weekData);
         List<Map<String, Object>> radarChartData = new ArrayList<>();
         List<DayOfWeek> daysOfWeek = Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
+        // Loop through each day of the week and calculate the average smoke level
         for (DayOfWeek day : daysOfWeek) {
             LocalDate currentDay = startOfWeek.with(day);
             String dayKey = currentDay.toString();
@@ -132,6 +175,12 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         return radarChartData;
     }
 
+    /**
+     * Prepares the data needed for a polar chart, showing average smoke levels for each day of the previous week.
+     *
+     * @param macAddress The MAC address of the sensor.
+     * @return A list of day names and their corresponding average smoke levels.
+     */
 
     @Override
     public List<Map<String, Object>> preparePolarChartData(String macAddress) {
@@ -141,6 +190,8 @@ public class StatisticsDataSmoke implements StatisticsDataService {
         Map<String, List<Map<String, Object>>> weekData = groupDataForPeriod(macAddress, startOfPreviousWeek, endOfPreviousWeek);
         List<Map<String, Object>> polarChartData = new ArrayList<>();
         List<DayOfWeek> daysOfWeek = Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
+
+        // Loop through each day of the previous week and calculate the average smoke level
         for (DayOfWeek day : daysOfWeek) {
             LocalDate currentDay = startOfPreviousWeek.with(day);
             String dayKey = currentDay.toString();
