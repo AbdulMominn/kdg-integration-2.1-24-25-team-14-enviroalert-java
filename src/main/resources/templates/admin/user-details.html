@@ -37,12 +37,14 @@
                 <tr>
                     <th>MAC Address</th>
                     <th>Status</th>
+                    <th>First Reading</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="sensor : ${sensors}">
                     <td th:text="${sensor.macAddress}">[MAC Address]</td>
                     <td th:text="${sensor.status.getDisplayName()}">[Status]</td>
+                    <td th:text="${sensor.firstReadingTimestamp}">[First Reading]</td>
                 </tr>
                 </tbody>
             </table>

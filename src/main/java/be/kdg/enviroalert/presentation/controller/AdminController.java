@@ -1,7 +1,7 @@
 package be.kdg.enviroalert.presentation.controller;
 
-import be.kdg.enviroalert.domain.Sensor;
 import be.kdg.enviroalert.domain.User;
+import be.kdg.enviroalert.presentation.viewmodel.SensorDTO;
 import be.kdg.enviroalert.service.SensorService;
 import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
@@ -54,8 +54,8 @@ public class AdminController {
             model.addAttribute("user", user);
 
             // Fetch sensors using SensorService
-            List<Sensor> sensors = sensorService.getSensorsByUser(user);
-            model.addAttribute("sensors", sensors);
+            List<SensorDTO> sensorDTOs = sensorService.getSensorDTOsByUser(user);
+            model.addAttribute("sensors", sensorDTOs);
         } else {
             logger.warn("User with ID: {} not found.", userId);
             model.addAttribute("error", "User not found.");
