@@ -1,11 +1,12 @@
 package be.kdg.enviroalert.service;
 
 import be.kdg.enviroalert.domain.User;
+import be.kdg.enviroalert.presentation.viewmodel.UserDTO;
 import be.kdg.enviroalert.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -26,7 +27,6 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByUsername(name);
     }
 
-
     @Override
     public User createUser(User user) {
         return userRepository.save(user);
@@ -43,6 +43,20 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public List<UserDTO> getUserDTOs() {
+        List<User> users = userRepository.findAll();
+        return users.stream()
+                .map(user -> {
+                    UserDTO userDTO = new UserDTO();
+                    userDTO.setUserId(user.getUser_id());
+                    userDTO.setEmail(user.getEmail());
+                    userDTO.setRole(user.getRole().name());
+                    return userDTO;
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public User getUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
@@ -56,7 +70,4 @@ public class UserServiceImpl implements UserService {
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
-
-
-
 }
