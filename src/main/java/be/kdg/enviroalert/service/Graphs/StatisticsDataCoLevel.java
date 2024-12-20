@@ -21,6 +21,14 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
         this.sensorDataService = sensorDataService;
     }
 
+    /**
+     * Groups sensor data for a specific period (startDate to endDate) based on the MAC address.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @param startDate  The start date of the period to filter data.
+     * @param endDate    The end date of the period to filter data.
+     * @return A map where the key is the date (as a string) and the value is a list of data points for that date.
+     */
     @Override
     public Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate) {
         logger.debug("Grouping data for period from {} to {} for MAC address: {}", startDate, endDate, macAddress);
@@ -41,6 +49,12 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
                 ));
         return groupedData;
     }
+    /**
+     * Groups the sensor data for the current day based on the MAC address.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @return A list of data points for the current day, including time and CO level.
+     */
 
     @Override
     public List<Map<String, Object>> groupDataForToday(String macAddress) {
@@ -58,6 +72,12 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
         logger.debug("Filtered CO data for today: {}", todayCoData);
         return todayCoData;
     }
+    /**
+     * Calculates the average CO level for each week in the current month, based on the MAC address.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @return A list of maps containing weekly averages of CO levels.
+     */
 
     @Override
     public List<Map<String, Object>> calculateWeeklyAverages(String macAddress) {
@@ -96,6 +116,12 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
         return weeklyAverages;
     }
 
+    /**
+     * Calculates the daily average CO level for each day of the current month, based on the MAC address.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @return A list of maps containing daily averages of CO levels.
+     */
 
     @Override
     public List<Map<String, Object>> calculateDailyAverages(String macAddress) {
@@ -119,7 +145,12 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
         return dailyAverages;
     }
 
-
+    /**
+     * Prepares the data for a radar chart displaying the CO levels for each day of the current week.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @return A list of maps containing CO levels for each day of the current week.
+     */
     @Override
     public List<Map<String, Object>> prepareRadarChartData(String macAddress) {
         LocalDate startOfWeek = LocalDate.now().with(DayOfWeek.MONDAY);
@@ -152,7 +183,12 @@ public class StatisticsDataCoLevel implements StatisticsDataService {
         return radarChartData;
     }
 
-
+    /**
+     * Prepares the data for a polar chart displaying the CO levels for each day of the previous week.
+     *
+     * @param macAddress The MAC address of the sensor device.
+     * @return A list of maps containing CO levels for each day of the previous week.
+     */
     @Override
     public List<Map<String, Object>> preparePolarChartData(String macAddress) {
         LocalDate startOfPreviousWeek = LocalDate.now().minusWeeks(1).with(DayOfWeek.MONDAY);

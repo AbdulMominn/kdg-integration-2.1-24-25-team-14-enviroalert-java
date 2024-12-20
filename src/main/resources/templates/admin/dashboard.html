@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}"/>
+    <link rel="stylesheet" th:href="@{/webjars/datatables/css/jquery.dataTables.css}"/>
+    <link rel="stylesheet" th:href="@{/webjars/datatables-plugins/integration/bootstrap/5/dataTables.bootstrap5.css}"/>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/webjars/datatables/js/jquery.dataTables.min.js}"></script>
+    <script th:src="@{/webjars/datatables-plugins/integration/bootstrap/5/dataTables.bootstrap5.min.js}"></script>
+
+    <!-- DataTables Initialization -->
+    <script>
+        $(document).ready(function () {
+            $('.table').DataTable({
+                "dom": '<"top"lfip>rt<"bottom"ip><"clear">',
+                "pageLength": 50
+            });
+        });
+    </script>
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Admin Dashboard</h1>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>E-Mail</th>
+            <th>Role</th>
+            <th>Details</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.userId}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.role}"></td>
+            <td>
+                <a th:href="@{/admin/user-details(userId=${user.userId})}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-search"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
