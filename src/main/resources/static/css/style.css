@@ -984,3 +984,36 @@ h2{
 .Graph_2:hover, .Graph_3:hover,.Graph_6:hover,.Graph_7:hover, .Graph_4:hover, .Graph_5:hover{
     transform: scale(1.05);
 }
+
+.table {
+    background-color: #f8f9fa; /* Slightly gray background for the table */
+    border-collapse: collapse; /* Collapse borders for clean styling */
+}
+
+thead th {
+    background-color: #ffffff; /* White background for labels */
+    border-bottom: 2px solid #dee2e6; /* Stronger bottom border for separation */
+}
+
+/* Rows with a slightly gray background */
+.table-row {
+    background-color: #f8f9fa; /* Light gray for rows */
+    height: 50px; /* Adjust height */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect for rows */
+.table-row:hover {
+    background-color: #e9ecef; /* Slightly darker gray on hover */
+    transform: scale(1.01); /* Slight enlargement for emphasis */
+}
+
+/* Row-only borders (horizontal lines) */
+tbody tr {
+    border-bottom: 1px solid #dee2e6; /* Row-wise border */
+}
+
+tbody td {
+    border: none; /* Remove vertical column borders */
+}
+

@@ -78,7 +78,7 @@
         <h5>ENVIRO ALERT</h5>
         <h1>Gas Leak Reports</h1>
         <p class="text-black">Here you can find all the gas leak information.<br>Real time monitoring along with your
-            historical data.<code> Predictive Analysis is in development.</code>.
+            historical data.
             <br>
             <strong class="text-black">Please Select A specific device from <code><a href="/AddDevice">Add
                 Arduino</a></code> page
@@ -506,6 +506,36 @@
         }
     });
 </script>
+
+<div class="GasLeakReportTEXT text-black d-flex justify-content-center align-items-center">
+    <div class="text-center text-black">
+        <h1>Predictive Analisys</h1>
+        <p class="text-black">Here you can find the predicted gas leak information.</p>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h3 class="text-center">Predicted Data</h3>
+    <table class="table table-hover" style="background-color: #f8f9fa;">
+        <thead style="background-color: #ffffff;">
+        <tr>
+            <th>Hour</th>
+            <th>CO Level</th>
+            <th>Smoke Level</th>
+            <th>LPG Level</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="predictedData : ${predictedDataList}" class="table-row"
+            th:class="${predictedData.co_level > 50 || predictedData.smoke_level > 200 || predictedData.lpg_level > 100} ? 'table-danger' : ''">
+            <td th:text="${#temporals.format(predictedData.timestamp, 'HH:mm:ss')}"></td>
+            <td th:text="${predictedData.co_level}"></td>
+            <td th:text="${predictedData.smoke_level}"></td>
+            <td th:text="${predictedData.lpg_level}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 <!--FOOTER-->
 <footer class="footer text-white pt-5 opacity-100 ">

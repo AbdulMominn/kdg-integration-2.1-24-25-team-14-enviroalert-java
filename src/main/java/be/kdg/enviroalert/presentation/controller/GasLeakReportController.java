@@ -1,6 +1,8 @@
 package be.kdg.enviroalert.presentation.controller;
 
+import be.kdg.enviroalert.domain.PredictedData;
 import be.kdg.enviroalert.service.Graphs.*;
+import be.kdg.enviroalert.service.PredictedDataService;
 import be.kdg.enviroalert.service.SensorDataService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +20,14 @@ import java.util.stream.Collectors;
 public class GasLeakReportController {
 
     private static final Logger logger = LoggerFactory.getLogger(GasLeakReportController.class);
+    private final PredictedDataService predictedDataService;
     private final SensorDataService sensorDataService;
     private final StatisticsDataCoLevel statisticsDataCoLevel;
     private final StatisticsDataLpg statisticsDataLpg;
     private final StatisticsDataSmoke statisticsDataSmoke;
 
-    public GasLeakReportController(SensorDataService sensorDataService, StatisticsDataCoLevel statisticsDataCoLevel, StatisticsDataLpg statisticsDataLpg, StatisticsDataSmoke statisticsDataSmoke) {
+    public GasLeakReportController(PredictedDataService predictedDataService, SensorDataService sensorDataService, StatisticsDataCoLevel statisticsDataCoLevel, StatisticsDataLpg statisticsDataLpg, StatisticsDataSmoke statisticsDataSmoke) {
+        this.predictedDataService = predictedDataService;
         this.sensorDataService = sensorDataService;
         this.statisticsDataCoLevel = statisticsDataCoLevel;
         this.statisticsDataLpg = statisticsDataLpg;
@@ -65,6 +69,10 @@ public class GasLeakReportController {
             model.addAttribute("polarChartDataLpgList", polarChartDataLpg);
             List<Map<String, Object>> polarChartDataSmokeList = statisticsDataSmoke.preparePolarChartData(macAddress);
             model.addAttribute("polarChartDataSmokeList", polarChartDataSmokeList);
+
+            //Predicted data
+            List<PredictedData> predictedDataList = predictedDataService.getPredictedDataByMacAddress(macAddress);
+            model.addAttribute("predictedDataList", predictedDataList);
         } catch (Exception e) {
             logger.error("Error fetching data for MAC Address: {}", macAddress, e);
         }
