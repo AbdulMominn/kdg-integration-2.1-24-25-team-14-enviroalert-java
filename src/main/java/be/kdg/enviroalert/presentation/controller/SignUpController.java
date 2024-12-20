@@ -36,7 +36,7 @@ public class SignUpController {
         this.userService = userService;
 
     }
-
+    // Show the signup form
     @RequestMapping("/Signup")
     public String SignUp(Model model) {
         model.addAttribute("user", new User());
@@ -44,6 +44,7 @@ public class SignUpController {
         return "CreateUser";
     }
 
+    // Handle form submission for creating a new user
     @PostMapping("/SignupUser")
     public String SignUpUser(@AuthenticationPrincipal @RequestParam("username") String username,
                              @RequestParam("password") String password,

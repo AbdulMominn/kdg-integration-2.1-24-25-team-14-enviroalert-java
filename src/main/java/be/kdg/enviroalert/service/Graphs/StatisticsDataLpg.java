@@ -21,6 +21,13 @@ public class StatisticsDataLpg implements StatisticsDataService {
         this.sensorDataService = sensorDataService;
     }
 
+    /**
+     * Groups LPG data for a given period (from startDate to endDate) for a specific MAC address.
+     * @param macAddress the MAC address for which data needs to be grouped
+     * @param startDate the start date of the period
+     * @param endDate the end date of the period
+     * @return a map with date as the key and list of data points as value
+     */
     @Override
     public Map<String, List<Map<String, Object>>> groupDataForPeriod(String macAddress, LocalDate startDate, LocalDate endDate) {
         logger.debug("Grouping LPG data for period from {} to {} for MAC address: {}", startDate, endDate, macAddress);
@@ -37,6 +44,12 @@ public class StatisticsDataLpg implements StatisticsDataService {
         return groupedData;
     }
 
+    /**
+     * Groups LPG data for today (current date) for a specific MAC address.
+     * @param macAddress the MAC address for which data needs to be grouped
+     * @return a list of data points (time and LPG level) for today
+     */
+
     @Override
     public List<Map<String, Object>> groupDataForToday(String macAddress) {
         LocalDate today = LocalDate.now();
@@ -51,6 +64,12 @@ public class StatisticsDataLpg implements StatisticsDataService {
         return todayLpgData;
     }
 
+    /**
+     * Calculates the weekly average LPG levels for a given MAC address.
+     * @param macAddress the MAC address for which the averages are calculated
+     * @return a list of weekly average LPG levels
+     */
+
     @Override
     public List<Map<String, Object>> calculateWeeklyAverages(String macAddress) {
         logger.debug("Calculating weekly LPG averages for MAC address: {}", macAddress);
@@ -61,19 +80,22 @@ public class StatisticsDataLpg implements StatisticsDataService {
         int daysInWeek = 7;
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
         Map<Integer, List<Double>> weekLpgLevels = new HashMap<>();
+        // Process the monthly data and group by week
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             int dayOfMonth = date.getDayOfMonth();
             int weekOfMonth = (dayOfMonth - 1) / daysInWeek + 1;
-
+            // Ensure correct week number is calculated
             if (weekOfMonth > (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0)) {
                 weekOfMonth = (daysInMonth / daysInWeek) + (daysInMonth % daysInWeek > 0 ? 1 : 0);
             }
+            // Collect LPG levels for each week
             for (Map<String, Object> dataPoint : entry.getValue()) {
                 Double lpgLevel = (Double) dataPoint.get("lpgLevel");
                 weekLpgLevels.computeIfAbsent(weekOfMonth, k -> new ArrayList<>()).add(lpgLevel);
             }
         }
+        // Calculate average LPG level for each week
         List<Map<String, Object>> weeklyAverages = new ArrayList<>();
         for (Map.Entry<Integer, List<Double>> weekEntry : weekLpgLevels.entrySet()) {
             Double average = weekEntry.getValue().stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
@@ -87,14 +109,21 @@ public class StatisticsDataLpg implements StatisticsDataService {
         return weeklyAverages;
     }
 
+    /**
+     * Calculates the daily average LPG levels for a given MAC address.
+     * @param macAddress the MAC address for which the averages are calculated
+     * @return a list of daily average LPG levels
+     */
+
     @Override
     public List<Map<String, Object>> calculateDailyAverages(String macAddress) {
         LocalDate today = LocalDate.now();
         LocalDate firstDayOfMonth = today.withDayOfMonth(1);
         LocalDate lastDayOfMonth = today.withDayOfMonth(today.lengthOfMonth());
+        // Group data for the entire month
         Map<String, List<Map<String, Object>>> monthlyData = groupDataForPeriod(macAddress, firstDayOfMonth, lastDayOfMonth);
+        // Calculate the daily averages
         List<Map<String, Object>> dailyAverages = new ArrayList<>();
-
         for (Map.Entry<String, List<Map<String, Object>>> entry : monthlyData.entrySet()) {
             LocalDate date = LocalDate.parse(entry.getKey());
             double dailyAverage = entry.getValue().stream().mapToDouble(dataPoint -> (Double) dataPoint.get("lpgLevel")).average().orElse(0.0);
@@ -106,13 +135,20 @@ public class StatisticsDataLpg implements StatisticsDataService {
         return dailyAverages;
     }
 
+    /**
+     * Prepares data for a radar chart showing LPG levels for each day of the current week.
+     * @param macAddress the MAC address for which data is prepared
+     * @return a list of daily LPG levels for radar chart
+     */
+
     @Override
     public List<Map<String, Object>> prepareRadarChartData(String macAddress) {
         LocalDate startOfWeek = LocalDate.now().with(DayOfWeek.MONDAY);
         LocalDate endOfWeek = startOfWeek.plusDays(6);
         logger.debug("Grouping data for the current week from {} to {} for MAC address: {}", startOfWeek, endOfWeek, macAddress);
+        // Group data for the current week
         Map<String, List<Map<String, Object>>> weekData = groupDataForPeriod(macAddress, startOfWeek, endOfWeek);
-        logger.debug("Raw grouped data for the week: {}", weekData);
+        // Prepare radar chart data
         List<Map<String, Object>> radarChartData = new ArrayList<>();
         List<DayOfWeek> daysOfWeek = Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
         for (DayOfWeek day : daysOfWeek) {
@@ -131,12 +167,22 @@ public class StatisticsDataLpg implements StatisticsDataService {
         return radarChartData;
     }
 
+    /**
+     * Prepares data for a polar chart showing LPG levels for each day of the previous week.
+     * @param macAddress the MAC address for which data is prepared
+     * @return a list of daily LPG levels for the previous week's polar chart
+     */
     @Override
     public List<Map<String, Object>> preparePolarChartData(String macAddress) {
         LocalDate startOfPreviousWeek = LocalDate.now().minusWeeks(1).with(DayOfWeek.MONDAY);
         LocalDate endOfPreviousWeek = startOfPreviousWeek.plusDays(6);
         logger.debug("Grouping data for the previous week from {} to {} for MAC address: {}", startOfPreviousWeek, endOfPreviousWeek, macAddress);
+
+
+        // Group data for the previous week
         Map<String, List<Map<String, Object>>> weekData = groupDataForPeriod(macAddress, startOfPreviousWeek, endOfPreviousWeek);
+
+        // Prepare polar chart data
         List<Map<String, Object>> polarChartData = new ArrayList<>();
         List<DayOfWeek> daysOfWeek = Arrays.asList(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
         for (DayOfWeek day : daysOfWeek) {

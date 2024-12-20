@@ -30,21 +30,10 @@ public class HomeController {
     public String showTeamPage() {
         return "team";
     }
-//
-//    @GetMapping("/Login")
-//    public String LoginPage() { return "LoginUser"; }
 
-    ////for tracer bullet
     @GetMapping("/index")
     public String showIndexPage() {
         return "index";
     }
-
-
-//    @GetMapping("/AddDevice")
-//    public String showAddDevicePage() {
-//        return "Add Device";
-//    }
-
 
 }
