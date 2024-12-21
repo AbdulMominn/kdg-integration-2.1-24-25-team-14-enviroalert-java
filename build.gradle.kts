@@ -37,6 +37,9 @@ dependencies {
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2")
     implementation ("org.springframework.boot:spring-boot-starter-websocket")
     implementation ("org.springframework.boot:spring-boot-starter-mail")
+    implementation("org.webjars:jquery:3.6.4")
+    implementation("org.webjars:datatables:1.13.5")
+    implementation("org.webjars:datatables-plugins:1.13.6")
    // implementation ("jakarta.mail:jakarta.mail:2.1.0")
 }
 
