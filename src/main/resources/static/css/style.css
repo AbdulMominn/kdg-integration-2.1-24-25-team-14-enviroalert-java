@@ -293,10 +293,9 @@ h1{
 
 .section0_contact_div1{
     /*border: 3px solid salmon;*/
-    height: 400px;
+    height: 500px;
     text-align: center;
     padding: 40px;
-    overflow: auto;
 }
 
 .getInTouch_div{
@@ -896,6 +895,11 @@ h2{
 
 
 
+.social_all{
+    display: flex;
+    justify-content: space-evenly;
+}
+
 .guide_main_div_parent{
     /*border: 5px solid crimson ;*/
 }
@@ -1013,6 +1017,3 @@ tbody td {
     border: none; /* Remove vertical column borders */
 }
 
-.contentbox1-section1_contact, .contentbox2-section1_contact, .contentbox3-section1_contact{
-    height: 200px;
-}

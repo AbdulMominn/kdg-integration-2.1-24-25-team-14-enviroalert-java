@@ -12,6 +12,5 @@ public interface SensorRepository extends JpaRepository<Sensor, Long> {
     List<Sensor> findByStatus(String status);
     Sensor findByMacAddress(String macAddress);
     List<Sensor> findAllByUser(User user);
-    void deleteByMacAddress(String macAddress);
 }
 
