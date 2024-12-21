@@ -1,6 +1,9 @@
 package be.kdg.enviroalert.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Size;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -10,6 +13,7 @@ import java.util.Objects;
 public class Sensor {
 
     @Id
+    @Size(max = 17, message = "The MAC address must not exceed 17 characters.")
     private String macAddress;
     private String name;
 
