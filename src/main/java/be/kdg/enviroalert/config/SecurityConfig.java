@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -64,14 +65,15 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers(
-                        "/addArduino", "/login", "/logout", "/api/sensor-data/data", "/editSensor", "/deleteSensor", "/webjars/**", "/css/**", "/javascript/**", "/images/**"))
+
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/addArduino", "/editSensor", "/deleteSensor", "/api/**"))
                 .authorizeHttpRequests(auth -> auth
                         // Allow static resources and webjars without authentication
-                        .requestMatchers("/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
+                        .requestMatchers("/Login", "/api/**", "/webjars/**", "/css/**", "/javascript/**", "/images/**").permitAll()
 
                         // Other public endpoints
-                        .requestMatchers("/Signup", "/SignupUser", "/Login", "/Home", "/contact", "/Guide", "/team", "/FAQ", "/api/sensor-data/data").permitAll()
+                        .requestMatchers("/Signup", "/SignupUser", "/Login", "/Home", "/contact", "/Guide", "/team", "/FAQ", "/api/**").permitAll()
+                        .requestMatchers("/ws-endpoint").permitAll()
 
                         // Protected endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")

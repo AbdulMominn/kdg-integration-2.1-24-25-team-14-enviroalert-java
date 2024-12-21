@@ -1,5 +1,6 @@
 package be.kdg.enviroalert.service;
 
+import be.kdg.enviroalert.domain.Sensor;
 import be.kdg.enviroalert.domain.SensorData;
 import be.kdg.enviroalert.adapter.EventAdapter;
 import be.kdg.enviroalert.adapter.RawEvent;
@@ -7,11 +8,17 @@ import be.kdg.enviroalert.designpattern.compositepattern.CompositeProcessor;
 import be.kdg.enviroalert.designpattern.factorypattern.ProcessorFactory;
 import be.kdg.enviroalert.designpattern.strategypattern.DataEvent;
 import be.kdg.enviroalert.repository.SensorDataRepository;
+import be.kdg.enviroalert.repository.SensorRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.webjars.NotFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,10 +29,15 @@ public class SensorDataServiceImpl implements SensorDataService {
     private SensorDataRepository sensorDataRepository;
 
     @Autowired
+    private SensorRepository sensorRepository;
+
+    @Autowired
     private ProcessorFactory processorFactory;
 
     @Autowired
     private EventAdapter eventAdapter;
+    @Autowired
+    private AlertService alertService;
 
     @Override
     public void saveAll(List<SensorData> sensorDataList) {
@@ -44,10 +56,39 @@ public class SensorDataServiceImpl implements SensorDataService {
     }
 
     @Override
+    @Transactional
     public List<Double> processSensorData(List<SensorData> sensorDataList) {
+        // Fetch and assign the sensor only once
+        String macAddress = sensorDataList.getFirst().getSensor().getMacAddress();
+        Sensor sensorFromDb = sensorRepository.findByMacAddress(macAddress);
+
+        for (SensorData data : sensorDataList) {
+            data.setSensor(sensorFromDb);
+        }
+
+        // Now that the sensor is fully loaded, proceed
         List<Double> statistics = computeStatistics(sensorDataList);
         triggerEventProcessing(statistics);
+        saveAll(sensorDataList);
+        checkForAlerts(sensorDataList); // now user is not null
         return statistics;
+    }
+
+    /**
+     * Check for alert conditions based on sensor data.
+     *
+     * @param sensorDataList List of SensorData to analyze for alerts.
+     */
+    void checkForAlerts(List<SensorData> sensorDataList) {
+        for (SensorData data : sensorDataList) {
+            logger.debug("User = {}", data.getSensor().getUser());
+            alertService.determineExceedingGas(data.getSensor().getUser(), data);
+        }
+    }
+
+    @Override
+    public List<SensorData> getTopSensorDataByMacAddress(String macAddress, int limit) {
+        return null;
     }
 
     private List<Double> computeStatistics(List<SensorData> sensorDataList) {
@@ -90,4 +131,20 @@ public class SensorDataServiceImpl implements SensorDataService {
         compositeProcessor.
                 process(dataEvent);
     }
+
+    @Override
+    public List<List<SensorData>> getSensorDataForMultipleMacAddresses(List<String> macAddresses) {
+        logger.debug("Fetching sensor data for multiple MAC addresses: {}", macAddresses);
+
+        List<List<SensorData>> allSensorData = new ArrayList<>();
+
+        for (String macAddress : macAddresses) {
+            Pageable pageable = PageRequest.of(0, 10); // For example, first 10 entries per sensor
+            List<SensorData> sensorDataList = sensorDataRepository.findTopByMacAddress(macAddress, pageable);
+            allSensorData.add(sensorDataList);
+        }
+        logger.info("Fetched sensor data for {} MAC addresses.", macAddresses.size());
+        return allSensorData;
+    }
+
 }

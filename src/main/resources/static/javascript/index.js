@@ -1,247 +1,84 @@
-    window.onscroll = function() {
-        var navBar = document.querySelector('.navbar');
-        if (window.scrollY > 500) {
-            navBar.classList.add('scrolled');
-        } else {
-            navBar.classList.remove('scrolled');
+// Global variable at the top of the file
+let stompClient = null;
+
+window.onscroll = function() {
+    const navBar = document.querySelector('.navbar');
+    if (window.scrollY > 500) {
+        navBar.classList.add('scrolled');
+    } else {
+        navBar.classList.remove('scrolled');
+    }
+};
+
+// Replace your existing initializeWebSocket function with this one
+function initializeWebSocket() {
+    const socket = new SockJS('http://localhost:8080/ws-endpoint');
+    stompClient = Stomp.over(socket);
+
+    stompClient.connect({},
+        function (frame) {
+            console.log('Connected: ' + frame);
+            stompClient.subscribe('/user/queue/alerts', function (message) {
+                console.log("Message received:", message.body);
+                try {
+                    const alertNotification = JSON.parse(message.body);
+                    showPopup(alertNotification);
+                } catch (error) {
+                    console.error('Error processing alert:', error);
+                }
+            });
+        },
+        function (error) {
+            console.error('WebSocket connection error:', error);
+            setTimeout(initializeWebSocket, 5000);
         }
+    );
 }
 
-    google.charts.load('current', {'packages':['corechart']});
-    google.charts.setOnLoadCallback(drawChart);
-
-
-    async function drawChart() {
-            const response = await fetch('/sensor_data.json');
-            const sensorData = await response.json();
-
-            const data = [['Timestamp', 'CO Level', 'Smoke Level', 'LPG Level']];
-            sensorData.forEach(sensor => {
-                data.push([
-                    new Date(sensor.timestamp),
-                    sensor.coLevel,
-                    sensor.smokeLevel,
-                    sensor.lpgLevel
-                ]);
+// Replace your existing DOMContentLoaded event listener with this one
+document.addEventListener("DOMContentLoaded", () => {
+    const fetchAlerts = async () => {
+        try {
+            const response = await fetch("/api/alerts", {
+                credentials: 'include'
             });
-
-
-            const dataTable = google.visualization.arrayToDataTable(data);
-            const options = {
-                title: 'Sensor Readings Line Graph',
-                curveType: 'function',
-                legend: { position: 'bottom' },
-                hAxis: { title: 'Time',
-                    titleTextStyle: {color: '#023b53'},
-                    textStyle:{color: '#160445'}
-
-                },
-                vAxis: { title: 'Sensor Levels',
-                    titleTextStyle: {color: '#023b53'},
-                    textStyle:{color: '#160445'}
-                },
-                colors: ['#FF5733', '#060e08', '#3357FF']
-            };
-
-            const chart = new google.visualization.LineChart(document.getElementById('chart_div'));
-            chart.draw(dataTable, options);
-
-    }
-
-    // Chart.js for graphs
-    async function loadChartData() {
-        const response = await fetch('/sensor_data.json');
-        const chartData = await response.json();
-
-        // Function to create a bar chart
-        function createBarChart(ctx, labels, data, title, color) {
-            return new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: title,
-                        data: data,
-                        backgroundColor: color.map(c => `${c}33`),
-                        borderColor: color,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    scales: {
-                        y: { beginAtZero: true }
-                    }
-                }
-            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const alerts = await response.json();
+            alerts.forEach(alert => showPopup(alert));
+        } catch (error) {
+            console.error("Error fetching alerts:", error);
         }
+    };
 
-        // Function to create a line chart
-        function createLineChart(ctx, labels, datasets, title) {
-            return new Chart(ctx, {
-                type: 'line',
-                data: { labels: labels, datasets: datasets },
-                options: {
-                    responsive: true,
-                    plugins: { title: { display: true, text: title } },
-                    scales: {
-                        x: { title: { display: true, text: 'Time' } },
-                        y: { title: { display: true, text: 'Levels' } }
-                    }
-                }
-            });
-        }
+    fetchAlerts();
+    initializeWebSocket();
+});
 
-        // Function to create an area chart (Line chart with fill)
-        function createAreaChart(ctx, labels, datasets, title) {
-            datasets.forEach(dataset => {
-                dataset.fill = true;
-                dataset.tension = 0.4;
-            });
-            return new Chart(ctx, {
-                type: 'line',
-                data: { labels: labels, datasets: datasets },
-                options: {
-                    responsive: true,
-                    plugins: { title: { display: true, text: title } },
-                    scales: {
-                        x: { title: { display: true, text: 'Time' } },
-                        y: { title: { display: true, text: 'Levels' } }
-                    }
-                }
-            });
-        }
-
-        // Function to create a doughnut chart
-        function createDoughnutChart(ctx, labels, data, colors, title) {
-            return new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: title,
-                        data: data,
-                        backgroundColor: colors.map(c => `${c}CC`),
-                        borderColor: colors,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: { title: { display: true, text: title } }
-                }
-            });
-        }
-
-        // Graph 1: Today's event levels for CO, Smoke, LPG (Area Chart)
-        createAreaChart(
-            document.getElementById('todayEventChart').getContext('2d'),
-            ['CO Level', 'Smoke Level', 'LPG Level'],
-            [{
-                label: 'Today\'s Levels',
-                data: [chartData.today.co, chartData.today.smoke, chartData.today.lpg],
-                borderColor: '#FF5733',
-                backgroundColor: '#FF573333'
-            }],
-            'Today\'s Levels'
-        );
-
-        // Graph 2: LPG levels for current and previous week (Line Chart)
-        createLineChart(
-            document.getElementById('lpgWeeklyChart').getContext('2d'),
-            chartData.weekly.labels,
-            [
-                {
-                    label: 'Current Week',
-                    data: chartData.weekly.lpg.current,
-                    borderColor: '#FF5733',
-                    backgroundColor: '#FF573333',
-                    fill: false
-                },
-                {
-                    label: 'Previous Week',
-                    data: chartData.weekly.lpg.previous,
-                    borderColor: '#3357FF',
-                    backgroundColor: '#3357FF33',
-                    fill: false
-                }
-            ],
-            'LPG Levels (Weekly Comparison)'
-        );
-
-        // Graph 3: CO levels for current and previous week (Bar Chart)
-        createBarChart(
-            document.getElementById('coWeeklyChart').getContext('2d'),
-            chartData.weekly.labels,
-            chartData.weekly.co.current,
-            'CO Levels (Current Week)',
-            ['#FF5733']
-        );
-
-        // Graph 4: Smoke levels for current and previous week (Doughnut Chart)
-        createDoughnutChart(
-            document.getElementById('smokeWeeklyChart').getContext('2d'),
-            chartData.weekly.labels,
-            chartData.weekly.smoke.current,
-            ['#FF5733', '#3357FF', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#060e08'],
-            'Smoke Levels (Current Week)'
-        );
-
-        // Graph 5: Daily, weekly, and monthly averages for CO (Area Chart)
-        createAreaChart(
-            document.getElementById('coAveragesChart').getContext('2d'),
-            ['Daily', 'Weekly', 'Monthly'],
-            [{
-                label: 'CO Averages',
-                data: [chartData.averages.co.daily, chartData.averages.co.weekly, chartData.averages.co.monthly],
-                borderColor: '#FF5733',
-                backgroundColor: '#FF573333'
-            }],
-            'CO Averages'
-        );
-
-        // Graph 6: Daily, weekly, and monthly averages for Smoke (Area Chart)
-        createAreaChart(
-            document.getElementById('smokeAveragesChart').getContext('2d'),
-            ['Daily Avg', 'Weekly Avg', 'Monthly Avg'],
-            [{
-                label: 'Smoke Averages',
-                data: [chartData.averages.smoke.daily, chartData.averages.smoke.weekly, chartData.averages.smoke.monthly],
-                borderColor: '#3357FF',
-                backgroundColor: '#3357FF33'
-            }],
-            'Smoke Averages'
-        );
-
-        // Graph 7: Daily, weekly, and monthly averages for LPG (Doughnut Chart)
-        createDoughnutChart(
-            document.getElementById('lpgAveragesChart').getContext('2d'),
-            ['Daily Avg', 'Weekly Avg', 'Monthly Avg'],
-            [chartData.averages.lpg.daily, chartData.averages.lpg.weekly, chartData.averages.lpg.monthly],
-            ['#FF5733', '#3357FF', '#9966FF'],
-            'LPG Averages'
-        );
-    }
-    async function loadChartData() {
-        const response = await fetch('/sensor_data.json');
-        const chartData = await response.json();
-
-        createAreaChart(
-            document.getElementById('todayEventChart').getContext('2d'),
-            ['CO Level', 'Smoke Level', 'LPG Level'],
-            [{
-                label: 'Today\'s Levels',
-                data: [chartData.today.co, chartData.today.smoke, chartData.today.lpg],
-                borderColor: '#FF5733',
-                backgroundColor: '#FF573333'
-            }],
-            'Today\'s Levels'
-        );
-    }
-
-    function CreatGaugeCharts(){
-
-    }
-    // Load the chart data
-    loadChartData();
-
+// Your existing showPopup function remains the same
+function showPopup(alert) {
+    const modalHtml = `
+        <div class="modal fade" id="alertModal${alert.id}" tabindex="-1" aria-labelledby="alertModalLabel${alert.id}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="alertModalLabel${alert.id}">Alert: ${alert.sensorName}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>${alert.message}</p>
+                        <p><strong>Time:</strong> ${new Date(alert.timestamp).toLocaleString()}</p>
+                        <p><strong>Sensor Location:</strong> ${alert.location}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", modalHtml);
+    const modal = new bootstrap.Modal(document.getElementById(`alertModal${alert.id}`));
+    modal.show();
+}

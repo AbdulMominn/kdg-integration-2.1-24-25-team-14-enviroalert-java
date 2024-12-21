@@ -1,0 +1,15 @@
+### Posting sesor data
+POST http://localhost:8080/api/sensor-data/data
+Content-Type: application/json
+
+[
+  {
+    "timestamp": "2024-09-21T17:27:35",
+    "lpgLevel": 30,
+    "coLevel": 12,
+    "smokeLevel": 10,
+    "sensor": {
+      "macAddress": "EE:GG:88:FF:PP:BB:CC"
+   }
+    }
+]

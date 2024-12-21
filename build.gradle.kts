@@ -1,7 +1,7 @@
 plugins {
     java
     id("org.springframework.boot") version "3.3.4"
-    id("io.spring.dependency-management") version "1.1.6"
+    id("io.spring.dependency-management") version "1.0.15.RELEASE"
 }
 
 group = "be.kdg"
@@ -35,9 +35,9 @@ dependencies {
     implementation("org.webjars:webjars-locator-core:0.48")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2")
-    implementation("org.webjars:jquery:3.6.4")
-    implementation("org.webjars:datatables:1.13.5")
-    implementation("org.webjars:datatables-plugins:1.13.6")
+    implementation ("org.springframework.boot:spring-boot-starter-websocket")
+    implementation ("org.springframework.boot:spring-boot-starter-mail")
+   // implementation ("jakarta.mail:jakarta.mail:2.1.0")
 }
 
 tasks.withType<Test> {

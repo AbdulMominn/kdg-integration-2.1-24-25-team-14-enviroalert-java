@@ -25,6 +25,12 @@ public class SensorDataController {
     @Autowired
     private SensorDataService sensorDataService;
 
+    @PostMapping("/data-single")
+    public ResponseEntity<String> receiveSensorData(@RequestBody SensorData sensorData, HttpServletRequest request) {
+        LOG.info("Receive sensor data");
+        return receiveSensorData(List.of(sensorData), request);
+    }
+
     @PostMapping("/data")
     public ResponseEntity<String> receiveSensorData(@RequestBody List<SensorData> sensorDataList, HttpServletRequest request) {
         LOG.info("Receive sensor data");
@@ -37,7 +43,7 @@ public class SensorDataController {
 
         // Process and save the data
         sensorDataService.processSensorData(sensorDataList);
-        sensorDataService.saveAll(sensorDataList);
+        //sensorDataService.saveAll(sensorDataList);
 
         return new ResponseEntity<>("Data received and saved successfully", HttpStatus.OK);
     }
