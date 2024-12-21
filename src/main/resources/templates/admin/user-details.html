@@ -23,7 +23,8 @@
             <p><strong>Email:</strong> <span th:text="${user.email}">[Email]</span></p>
             <p><strong>Gender:</strong> <span th:text="${user.gender}">[Gender]</span></p>
             <p><strong>Role:</strong> <span th:text="${user.role}">[Role]</span></p>
-            <p><strong>Total Sensors:</strong> <span th:text="${sensors != null ? sensors.size() : 0}">[Sensor Count]</span></p>
+            <p><strong>Total Sensors:</strong> <span
+                    th:text="${sensors != null ? sensors.size() : 0}">[Sensor Count]</span></p>
         </div>
     </div>
 
@@ -38,6 +39,7 @@
                     <th>MAC Address</th>
                     <th>Status</th>
                     <th>First Reading</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -45,6 +47,21 @@
                     <td th:text="${sensor.macAddress}">[MAC Address]</td>
                     <td th:text="${sensor.status}">[Status]</td>
                     <td th:text="${sensor.firstReadingTimestamp}">[First Reading]</td>
+                    <td>
+                        <a th:href="@{'/GasLeakReports/' + ${sensor.macAddress}}">
+                            <button type="button" class="btn btn-dark" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" data-bs-title="View Reports">
+                                <i class="bi-file-earmark-bar-graph-fill"></i>
+                            </button>
+                        </a>
+                        <form th:action="@{/deleteSensor}" method="post" style="display:inline;">
+                            <input type="hidden" name="macAddress" th:value="${sensor.macAddress}"/>
+                            <button type="submit" class="btn btn-danger" data-bs-toggle="tooltip"
+                                    data-bs-title="Delete Sensor">
+                                <i class="bi-trash3-fill"></i>
+                            </button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
