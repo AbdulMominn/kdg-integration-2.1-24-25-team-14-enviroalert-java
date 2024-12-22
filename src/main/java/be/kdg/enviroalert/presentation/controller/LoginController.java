@@ -1,11 +1,9 @@
 package be.kdg.enviroalert.presentation.controller;
 
 import be.kdg.enviroalert.domain.User;
-import be.kdg.enviroalert.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import be.kdg.enviroalert.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,7 +16,7 @@ public class LoginController {
     @RequestMapping("/Login")
     public String login(Model model) {
         model.addAttribute("user", new User());
-        return "LoginUser";
+        return "login";
     }
 
     }

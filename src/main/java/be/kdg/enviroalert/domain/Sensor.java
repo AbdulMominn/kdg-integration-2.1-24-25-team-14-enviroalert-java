@@ -13,7 +13,7 @@ import java.util.Objects;
 public class Sensor {
 
     @Id
-    @Size(max = 17, message = "The MAC address must not exceed 17 characters.")
+    @Column(length = 17)
     private String macAddress;
     private String name;
 
