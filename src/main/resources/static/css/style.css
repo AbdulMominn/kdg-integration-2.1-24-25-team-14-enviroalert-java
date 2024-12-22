@@ -369,8 +369,8 @@ h1{
 .contentbox1-section1{
   /* border: 3px solid rgb(162, 194, 162); */
   text-align: center;
-  width: 350px;
-  height: auto;
+  /*width: 350px;*/
+  height: 200px;
   margin: 20px;
   border-radius: 40px;
   padding: 15px;
@@ -382,8 +382,8 @@ h1{
 }
 .contentbox2-section1{
     /* border: 3px solid rgb(6, 255, 6); */
-    width: 350px;
-    height: auto;
+    /*width: 350px;*/
+    height: 200px;
     margin: 20px;
     text-align: center;
     border-radius: 40px;
@@ -396,8 +396,8 @@ h1{
 .contentbox3-section1{
 
   /* border: 3px solid rgb(67, 78, 67); */
-  width: 350px;
-  height: auto;
+  /*width: 350px;*/
+  height: 200px;
   text-align: center;
   margin: 20px;
   border-radius: 40px;
@@ -436,14 +436,14 @@ h1{
 }
 .content-section2{
     /*border: 3px solid rgb(67, 10, 4);*/
-    width: 550px;
+    /*width: 550px;*/
     height: 350px;
     margin: 20px;
     
 }
 .contentbox-section2{
     /*border: 3px solid rgb(255, 242, 0);*/
-    width: 550px;
+    /*width: 550px;*/
     height: 350px;
     margin: 20px;
     border-radius: 40px;
@@ -464,8 +464,8 @@ h1{
 .section3{
 
     /* border: 3px solid rgb(0, 187, 255); */
-    display: flex;
-    justify-content: space-evenly;
+    /*display: flex;*/
+    /*justify-content: space-evenly;*/
     background-color: white;
     opacity: 0.8;
 
@@ -480,7 +480,6 @@ h1{
 }
 .contentbox-section3{
     /*border: 3px solid rgb(6, 255, 6);*/
-    /*width: 550px;*/
     height: 300px;
     /*margin: 20px;*/
     border-radius: 40px;
@@ -963,7 +962,6 @@ h2{
 
 .Graph_6,.Graph_7{
     height: 400px;
-    width: 45%;
     border-radius: 50px;
     transition: transform 1s ease;
     overflow: hidden;
@@ -971,7 +969,6 @@ h2{
 
 .Graph_2, .Graph_3, .Graph_4, .Graph_5{
     height: 400px;
-    width: 20%;
     border-radius: 50px;
     transition: transform 1s ease;
     overflow: hidden;

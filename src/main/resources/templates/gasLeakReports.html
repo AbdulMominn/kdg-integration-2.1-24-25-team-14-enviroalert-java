@@ -23,7 +23,7 @@
           rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
           rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/javascript/index.js"></script>
 
 </head>
 <body>
@@ -56,32 +56,59 @@
         </div>
     </section>
 
-    <section class="GasleakChart2 d-flex justify-content-between p-5">
-        <div class="Graph_2 shadow-lg">
-            <canvas id="polarChartCoCanvas"></canvas>
-        </div>
-        <div class=" Graph_3 shadow-lg">
-            <canvas id="polarChartSmokeCanvas"></canvas>
-        </div>
-        <div class="Graph_4 shadow-lg">
-            <canvas id="polarChartLpgCanvas"></canvas>
-        </div>
-        <div class=" Graph_5 shadow-lg">
-            <canvas id="radarChartCanvas"></canvas>
+    <section class="GasleakChart2 p-5">
+        <div class="row">
+            <div class="col-lg-3 col-sm-12 col-md-6 mb-4">
+                <div class="Graph_2 shadow-lg ">
+                    <canvas id="polarChartCoCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-12 col-md-6 mb-4">
+                <div class=" Graph_3 shadow-lg">
+                    <canvas id="polarChartSmokeCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-12 col-md-6 mb-4">
+                <div class="Graph_4 shadow-lg ">
+                    <canvas id="polarChartLpgCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-12 col-md-6">
+                <div class=" Graph_5 shadow-lg ">
+                    <canvas id="radarChartCanvas"></canvas>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <section class="GasleakChart4 d-flex justify-content-between p-5">
-        <div class="Graph_6  shadow-lg ">
-            <canvas id="weeklyAverage"></canvas>
+    <section class="GasleakChart4 p-5">
+        <div class="row">
+
+            <div class="col-lg-6 col-sm-12 col-md-12 mb-4" >
+                <div class="Graph_6  shadow-lg ">
+                    <canvas id="weeklyAverage"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-sm-12 col-md-12 mb-4">
+                <div class="Graph_7  shadow-lg ">
+                    <canvas id="dailyAverage"></canvas>
+                </div>
+            </div>
+
+
         </div>
 
-        <div class="Graph_7  shadow-lg ">
-            <canvas id="dailyAverage"></canvas>
-        </div>
 
     </section>
+
+
 </main>
+
 
 <script th:inline="javascript">
     var todayCoData = /*[[${todayCoData}]]*/ [];
